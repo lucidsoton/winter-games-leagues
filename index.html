@@ -29,7 +29,7 @@
     const { useState, useEffect, useMemo } = React;
 
     // =========================================================================
-    // 1. FIREBASE REALTIME DATABASE CONFIGURATION (PRE-FILLED WITH YOUR KEYS)
+    // 1. FIREBASE REALTIME DATABASE CONFIGURATION
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyBWmKw3axCUs8YBhFAOyMYLGwyBoVwfkmE",
@@ -460,7 +460,6 @@
             if (data.fridayDates && Array.isArray(data.fridayDates)) setFridayDates(data.fridayDates);
             if (data.organiserPin) setOrganiserPin(String(data.organiserPin));
           } else {
-            // Initialize DB on first ever load
             leagueRef.set({
               participants: INITIAL_PARTICIPANTS,
               fridayDates: BASE_FRIDAY_DATES,
@@ -473,7 +472,6 @@
 
       const resolveName = (code) => participants[code] || code;
 
-      // All individual player names for dropdown filter
       const individualNames = useMemo(() => {
         const set = new Set([
           "Danny (Organiser)", "Alan Mills", "Joy Goddard", "Anita Spencer",
@@ -500,7 +498,6 @@
         return n1.includes(target) || n2.includes(target);
       };
 
-      // Submit or update match score
       const saveMatchResult = (matchId, s1, s2, isWalkover = false) => {
         db.ref(`winter_league_2026/results/${matchId}`).set({
           s1,
@@ -517,7 +514,24 @@
         setSelectedMatch(null);
       };
 
-      // Mark player/pair withdrawn & award 2-0 walkovers for all unplayed group matches
+      // BIG RED BUTTON: Reset all match scores & withdrawal flags
+      const resetAllSeasonScores = () => {
+        if (!isOrganiser) return;
+        const firstCheck = window.confirm(
+          "⚠️ RESET ALL SCORES?\n\nThis will permanently wipe EVERY recorded match score and withdrawal status across all 4 leagues so you can start fresh.\n\n(Your player names and pairs draw will NOT be deleted.)\n\nContinue?"
+        );
+        if (!firstCheck) return;
+
+        const secondCheck = window.confirm(
+          "Are you 100% sure? This cannot be undone."
+        );
+        if (!secondCheck) return;
+
+        db.ref("winter_league_2026/results").remove();
+        db.ref("winter_league_2026/withdrawn").remove();
+        alert("All scores have been wiped clean!");
+      };
+
       const toggleWithdrawn = (code) => {
         if (!isOrganiser) return;
         const currentlyOut = !!withdrawn[code];
@@ -545,7 +559,6 @@
         }
       };
 
-      // Shift Friday dates from a given night index onward (for Bingo/Beetle night)
       const shiftDatesFromNight = (nightIdx, deltaDays) => {
         if (!isOrganiser) return;
         const updated = fridayDates.map((dStr, idx) => {
@@ -557,7 +570,6 @@
         db.ref("winter_league_2026/fridayDates").set(updated);
       };
 
-      // Randomize pairs
       const randomize1EJPairs = () => {
         if (!isOrganiser) return;
         const pool = [
@@ -591,7 +603,6 @@
         db.ref("winter_league_2026/participants").set(next);
       };
 
-      // Calculate standings tables
       const standingsByGroup = useMemo(() => {
         const out = {};
         STANDINGS_GROUPS.forEach((grp) => {
@@ -642,6 +653,8 @@
           alert("Incorrect Organiser PIN (Default is 1234)");
         }
       };
+
+      const totalRecordedMatches = Object.keys(results).length;
 
       return (
         <div className="min-h-screen pb-16">
@@ -702,7 +715,6 @@
             {/* TAB 1: SCHEDULE & SCORE ENTRY */}
             {activeTab === "schedule" && (
               <div>
-                {/* Player Filter Bar */}
                 <div className="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 mb-5 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
@@ -724,13 +736,11 @@
                   </select>
                 </div>
 
-                {/* Holiday Break Banner */}
                 <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg px-3.5 py-2 mb-4 flex items-center justify-between">
                   <span>🎄 <strong>Holiday Closure:</strong> No league games on Fri 25 Dec 2026 or Fri 1 Jan 2027.</span>
                   <span>Best of 3 Games per Match</span>
                 </div>
 
-                {/* 9 Friday Nights */}
                 <div className="space-y-6">
                   {NIGHTS_TEMPLATE.map((nightObj, nightIdx) => {
                     const filteredWaves = nightObj.waves
@@ -920,7 +930,7 @@
                 {!isOrganiser && (
                   <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-center justify-between gap-3">
                     <p className="text-xs sm:text-sm text-amber-900">
-                      <strong>View-Only Mode:</strong> Enter the Organiser PIN to run the random pairs draw, edit names, or mark a player withdrawn.
+                      <strong>View-Only Mode:</strong> Enter the Organiser PIN to run the random pairs draw, edit names, or reset all scores.
                     </p>
                     <button
                       onClick={() => setShowPinModal(true)}
@@ -970,6 +980,22 @@
                         className="bg-slate-800 text-white text-xs px-3 py-1 rounded"
                       >
                         Save PIN
+                      </button>
+                    </div>
+
+                    {/* BIG RED BUTTON: RESET ALL SCORES */}
+                    <div className="pt-3 border-t border-rose-100 bg-rose-50/60 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <div className="text-xs font-bold text-rose-900 uppercase tracking-wide">Danger Zone — Season Reset</div>
+                        <p className="text-xs text-rose-700">
+                          Wipes all {totalRecordedMatches} recorded score(s) and resets standings to 0. Keeps your player/pair names.
+                        </p>
+                      </div>
+                      <button
+                        onClick={resetAllSeasonScores}
+                        className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-sm"
+                      >
+                        🚨 Reset All Scores
                       </button>
                     </div>
                   </div>
