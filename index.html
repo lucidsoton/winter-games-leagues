@@ -55,7 +55,7 @@
     const db = firebase.database();
 
     // =========================================================================
-    // 2. DEFAULT SOBG 2026/27 PARTICIPANTS, PAIRS & SCHEDULE
+    // 2. SOBG 2026/27 PARTICIPANTS, PAIRS & SCHEDULE
     // =========================================================================
     const INITIAL_PARTICIPANTS = {
       // 1-Eyed Jack Singles - Group A (7)
@@ -75,11 +75,11 @@
       B6: "Anita Hart",
       // 1-Eyed Jack Pairs (6 Active Pairs + Danny as Reserve R1)
       P1: "Nola Bayley & Pete Bayley",
-      P2: "Alan Mills & Joy Goddard",
-      P3: "Anita Spencer & Paul Almond",
-      P4: "Colin Hobbs & Karl Fairclough",
-      P5: "Dave Callaway & Jonathan",
-      P6: "Sue Priestley & Graham Andrews",
+      P2: "Sue Priestley & Alan Mills",
+      P3: "Joy Goddard & Colin Hobbs",
+      P4: "Anita Spencer & Paul Almond",
+      P5: "Karl Fairclough & Graham Andrews",
+      P6: "Dave Callaway & Jonathan",
       R1: "Danny (Organiser) — Reserve",
       // Cribbage Singles - Group A (5)
       CSA1: "Anita Spencer",
@@ -87,11 +87,12 @@
       CSA3: "Colin Hobbs",
       CSA4: "Karl Fairclough",
       CSA5: "Dave Callaway",
-      // Cribbage Singles - Group B (4)
+      // Cribbage Singles - Group B (5 — includes Paul Almond & 4 others)
       CSB1: "Dave Priestley",
       CSB2: "Paul Spencer",
       CSB3: "Sue Priestley",
       CSB4: "Graham Hart",
+      CSB5: "Paul Almond (Grp B)",
       // Cribbage Pairs (4 Fixed)
       CP1: "Anita Spencer & Graham Hart",
       CP2: "Colin Hobbs & Jonathan",
@@ -138,7 +139,7 @@
           },
           {
             wave: "Wave 3 — Cribbage Singles (Round 1)",
-            boards: "4 Cribbage Boards • Bye: CSA1",
+            boards: "4 Cribbage Boards • Byes: CSA1, CSB5",
             matches: [
               { id: "cr-sa-r1-1", league: "cr_sa", p1: "CSA2", p2: "CSA5" },
               { id: "cr-sa-r1-2", league: "cr_sa", p1: "CSA3", p2: "CSA4" },
@@ -199,12 +200,12 @@
           },
           {
             wave: "Wave 2 — Cribbage Singles (Round 2)",
-            boards: "4 Cribbage Boards • Bye: CSA5",
+            boards: "4 Cribbage Boards • Byes: CSA5, CSB4",
             matches: [
               { id: "cr-sa-r2-1", league: "cr_sa", p1: "CSA1", p2: "CSA4" },
               { id: "cr-sa-r2-2", league: "cr_sa", p1: "CSA2", p2: "CSA3" },
               { id: "cr-sb-r2-1", league: "cr_sb", p1: "CSB1", p2: "CSB3" },
-              { id: "cr-sb-r2-2", league: "cr_sb", p1: "CSB4", p2: "CSB2" },
+              { id: "cr-sb-r2-2", league: "cr_sb", p1: "CSB5", p2: "CSB2" },
             ],
           },
           {
@@ -243,12 +244,12 @@
           },
           {
             wave: "Wave 3 — Cribbage Singles (Round 3)",
-            boards: "4 Cribbage Boards • Bye: CSA4",
+            boards: "4 Cribbage Boards • Byes: CSA4, CSB3",
             matches: [
               { id: "cr-sa-r3-1", league: "cr_sa", p1: "CSA1", p2: "CSA3" },
               { id: "cr-sa-r3-2", league: "cr_sa", p1: "CSA5", p2: "CSA2" },
               { id: "cr-sb-r3-1", league: "cr_sb", p1: "CSB1", p2: "CSB2" },
-              { id: "cr-sb-r3-2", league: "cr_sb", p1: "CSB3", p2: "CSB4" },
+              { id: "cr-sb-r3-2", league: "cr_sb", p1: "CSB5", p2: "CSB4" },
             ],
           },
         ],
@@ -309,11 +310,13 @@
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Singles Grp A (Round 4)",
-            boards: "2 Cribbage Boards • Bye: CSA3",
+            wave: "Wave 3 — Cribbage Singles (Round 4)",
+            boards: "4 Cribbage Boards • Byes: CSA3, CSB2",
             matches: [
               { id: "cr-sa-r4-1", league: "cr_sa", p1: "CSA1", p2: "CSA2" },
               { id: "cr-sa-r4-2", league: "cr_sa", p1: "CSA4", p2: "CSA5" },
+              { id: "cr-sb-r4-1", league: "cr_sb", p1: "CSB1", p2: "CSB5" },
+              { id: "cr-sb-r4-2", league: "cr_sb", p1: "CSB3", p2: "CSB4" },
             ],
           },
         ],
@@ -331,11 +334,13 @@
             ],
           },
           {
-            wave: "Wave 2 — Cribbage Singles Grp A (Round 5)",
-            boards: "2 Cribbage Boards (Final Group Round) • Bye: CSA2",
+            wave: "Wave 2 — Cribbage Singles (Round 5)",
+            boards: "4 Cribbage Boards (Final Group Round) • Byes: CSA2, CSB1",
             matches: [
               { id: "cr-sa-r5-1", league: "cr_sa", p1: "CSA3", p2: "CSA5" },
               { id: "cr-sa-r5-2", league: "cr_sa", p1: "CSA1", p2: "CSA4" },
+              { id: "cr-sb-r5-1", league: "cr_sb", p1: "CSB2", p2: "CSB4" },
+              { id: "cr-sb-r5-2", league: "cr_sb", p1: "CSB3", p2: "CSB5" },
             ],
           },
           {
@@ -427,7 +432,7 @@
       { id: "1ej_sb", title: "1-Eyed Jack Singles — Group B", codes: ["B1","B2","B3","B4","B5","B6"] },
       { id: "1ej_p",  title: "1-Eyed Jack Pairs",             codes: ["P1","P2","P3","P4","P5","P6"] },
       { id: "cr_sa",  title: "Cribbage Singles — Group A",    codes: ["CSA1","CSA2","CSA3","CSA4","CSA5"] },
-      { id: "cr_sb",  title: "Cribbage Singles — Group B",    codes: ["CSB1","CSB2","CSB3","CSB4"] },
+      { id: "cr_sb",  title: "Cribbage Singles — Group B",    codes: ["CSB1","CSB2","CSB3","CSB4","CSB5"] },
       { id: "cr_p",   title: "Cribbage Pairs",                codes: ["CP1","CP2","CP3","CP4"] },
     ];
 
@@ -444,7 +449,6 @@
       return local.toISOString().slice(0, 10);
     }
 
-    // Round-robin generator for any list of entrant codes
     function generateRoundRobinPairs(codes) {
       const list = [...codes];
       const hasBye = list.length % 2 === 1;
@@ -581,7 +585,7 @@
         setExpandedNights(next);
       };
 
-      // Calculate standings tables
+      // Calculate group standings tables
       const standingsByGroup = useMemo(() => {
         const out = {};
         standingsGroups.forEach((grp) => {
@@ -669,39 +673,183 @@
         return getMatchDisplayNamesInner;
       }, [nights, standingsByGroup, results, participants]);
 
-      // Determine Winners & Runners-Up for PDF & Roll of Honour
-      const championsSummary = useMemo(() => {
-        const findFinal = (id, rankGrp) => {
-          const res = results[id];
-          let matchObj = null;
-          nights.forEach((n) => n.waves.forEach((w) => w.matches.forEach((m) => { if (m.id === id) matchObj = m; })));
-          if (res && matchObj) {
-            const names = getMatchDisplayNames(matchObj);
-            const p1Won = res.s1 > res.s2;
-            return {
-              winner: p1Won ? names.name1 : names.name2,
-              runnerUp: p1Won ? names.name2 : names.name1,
-              confirmed: true,
-            };
-          }
-          const grpRows = standingsByGroup[rankGrp];
-          if (grpRows && grpRows.length >= 2 && grpRows.some((r) => r.p > 0)) {
-            return {
-              winner: grpRows[0].name,
-              runnerUp: grpRows[1].name,
-              confirmed: false,
-            };
-          }
-          return { winner: "TBC", runnerUp: "TBC", confirmed: false };
+      // Build live overall finishing positions & champions summary across all 4 competitions
+      const { championsSummary, livePositionsByCompetition } = useMemo(() => {
+        const matchLookup = {};
+        nights.forEach((n) => n.waves.forEach((w) => w.matches.forEach((m) => { matchLookup[m.id] = m; })));
+
+        const getWinnerLoser = (matchId) => {
+          const res = results[matchId];
+          const m = matchLookup[matchId];
+          if (!res || !m) return null;
+          const names = getMatchDisplayNames(m);
+          const p1Won = res.s1 > res.s2;
+          return {
+            winner: p1Won ? names.name1 : names.name2,
+            loser: p1Won ? names.name2 : names.name1,
+          };
         };
 
-        return [
-          { title: "1-Eyed Jack Singles", ...findFinal("1ej-s-f1", "1ej_sa") },
-          { title: "1-Eyed Jack Pairs", ...findFinal("1ej-p-fin-1", "1ej_p") },
-          { title: "Cribbage Singles", ...findFinal("cr-s-f1", "cr_sa") },
-          { title: "Cribbage Pairs", ...findFinal("cr-p-fin-1", "cr_p") },
+        // 1. 1-Eyed Jack Singles (up to 13 positions via SF1..SF6 & F1..F6 + Group standings)
+        const ejSF1 = getWinnerLoser("1ej-s-sf1");
+        const ejSF2 = getWinnerLoser("1ej-s-sf2");
+        const ejSF3 = getWinnerLoser("1ej-s-sf3");
+        const ejSF4 = getWinnerLoser("1ej-s-sf4");
+        const ejSF5 = getWinnerLoser("1ej-s-sf5");
+        const ejSF6 = getWinnerLoser("1ej-s-sf6");
+
+        const ejF1 = getWinnerLoser("1ej-s-f1");
+        const ejF2 = getWinnerLoser("1ej-s-f2");
+        const ejF3 = getWinnerLoser("1ej-s-f3");
+        const ejF4 = getWinnerLoser("1ej-s-f4");
+        const ejF5 = getWinnerLoser("1ej-s-f5");
+        const ejF6 = getWinnerLoser("1ej-s-f6");
+
+        const grpA1EJ = standingsByGroup["1ej_sa"] || [];
+        const grpB1EJ = standingsByGroup["1ej_sb"] || [];
+        const any1EJGroupPlayed = [...grpA1EJ, ...grpB1EJ].some((r) => r.p > 0);
+
+        const ejSinglesPositions = [];
+        if (ejF1) {
+          ejSinglesPositions.push({ pos: "1st", name: ejF1.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "2nd", name: ejF1.loser, confirmed: true });
+        } else if (ejSF1 && ejSF2) {
+          ejSinglesPositions.push({ pos: "1st/2nd", name: `${ejSF1.winner} / ${ejSF2.winner}`, confirmed: false });
+        } else if (any1EJGroupPlayed && grpA1EJ[0] && grpB1EJ[0]) {
+          ejSinglesPositions.push({ pos: "1st–4th Seeds", name: `${grpA1EJ[0].name} (A1), ${grpB1EJ[0].name} (B1)`, confirmed: false });
+        }
+
+        if (ejF2) {
+          ejSinglesPositions.push({ pos: "3rd", name: ejF2.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "4th", name: ejF2.loser, confirmed: true });
+        } else if (ejSF1 && ejSF2) {
+          ejSinglesPositions.push({ pos: "3rd/4th", name: `${ejSF1.loser} / ${ejSF2.loser}`, confirmed: false });
+        }
+
+        if (ejF3) {
+          ejSinglesPositions.push({ pos: "5th", name: ejF3.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "6th", name: ejF3.loser, confirmed: true });
+        } else if (ejSF3 && ejSF4) {
+          ejSinglesPositions.push({ pos: "5th/6th", name: `${ejSF3.winner} / ${ejSF4.winner}`, confirmed: false });
+        }
+
+        if (ejF4) {
+          ejSinglesPositions.push({ pos: "7th", name: ejF4.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "8th", name: ejF4.loser, confirmed: true });
+        } else if (ejSF3 && ejSF4) {
+          ejSinglesPositions.push({ pos: "7th/8th", name: `${ejSF3.loser} / ${ejSF4.loser}`, confirmed: false });
+        }
+
+        if (ejF5) {
+          ejSinglesPositions.push({ pos: "9th", name: ejF5.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "10th", name: ejF5.loser, confirmed: true });
+        } else if (ejSF5 && ejSF6) {
+          ejSinglesPositions.push({ pos: "9th/10th", name: `${ejSF5.winner} / ${ejSF6.winner}`, confirmed: false });
+        }
+
+        if (ejF6) {
+          ejSinglesPositions.push({ pos: "12th", name: ejF6.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "13th", name: ejF6.loser, confirmed: true });
+        }
+
+        // 2. 1-Eyed Jack Pairs
+        const ejPFin1 = getWinnerLoser("1ej-p-fin-1");
+        const ejPFin2 = getWinnerLoser("1ej-p-fin-2");
+        const ejPFin3 = getWinnerLoser("1ej-p-fin-3");
+        const ejPairsGroup = standingsByGroup["1ej_p"] || [];
+        const ejPairsPositions = [];
+        if (ejPFin1) {
+          ejPairsPositions.push({ pos: "1st", name: ejPFin1.winner, confirmed: true });
+          ejPairsPositions.push({ pos: "2nd", name: ejPFin1.loser, confirmed: true });
+        } else if (ejPairsGroup[0] && ejPairsGroup[0].p > 0) {
+          ejPairsPositions.push({ pos: "1st (Group Leader)", name: ejPairsGroup[0].name, confirmed: false });
+          if (ejPairsGroup[1]) ejPairsPositions.push({ pos: "2nd (Group Runner-Up)", name: ejPairsGroup[1].name, confirmed: false });
+        }
+        if (ejPFin2) {
+          ejPairsPositions.push({ pos: "3rd", name: ejPFin2.winner, confirmed: true });
+          ejPairsPositions.push({ pos: "4th", name: ejPFin2.loser, confirmed: true });
+        }
+        if (ejPFin3) {
+          ejPairsPositions.push({ pos: "5th", name: ejPFin3.winner, confirmed: true });
+          ejPairsPositions.push({ pos: "6th", name: ejPFin3.loser, confirmed: true });
+        }
+
+        // 3. Cribbage Singles
+        const crSF1 = getWinnerLoser("cr-s-sf1");
+        const crSF2 = getWinnerLoser("cr-s-sf2");
+        const crF1 = getWinnerLoser("cr-s-f1");
+        const crF2 = getWinnerLoser("cr-s-f2");
+        const crSGrpA = standingsByGroup["cr_sa"] || [];
+        const crSGrpB = standingsByGroup["cr_sb"] || [];
+        const cribSinglesPositions = [];
+        if (crF1) {
+          cribSinglesPositions.push({ pos: "1st", name: crF1.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "2nd", name: crF1.loser, confirmed: true });
+        } else if (crSF1 && crSF2) {
+          cribSinglesPositions.push({ pos: "1st/2nd", name: `${crSF1.winner} / ${crSF2.winner}`, confirmed: false });
+        } else if ([...crSGrpA, ...crSGrpB].some((r) => r.p > 0) && crSGrpA[0] && crSGrpB[0]) {
+          cribSinglesPositions.push({ pos: "Top Seeds", name: `${crSGrpA[0].name} (A1), ${crSGrpB[0].name} (B1)`, confirmed: false });
+        }
+        if (crF2) {
+          cribSinglesPositions.push({ pos: "3rd", name: crF2.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "4th", name: crF2.loser, confirmed: true });
+        } else if (crSF1 && crSF2) {
+          cribSinglesPositions.push({ pos: "3rd/4th", name: `${crSF1.loser} / ${crSF2.loser}`, confirmed: false });
+        }
+
+        // 4. Cribbage Pairs
+        const crPFin1 = getWinnerLoser("cr-p-fin-1");
+        const crPFin2 = getWinnerLoser("cr-p-fin-2");
+        const crPGrp = standingsByGroup["cr_p"] || [];
+        const cribPairsPositions = [];
+        if (crPFin1) {
+          cribPairsPositions.push({ pos: "1st", name: crPFin1.winner, confirmed: true });
+          cribPairsPositions.push({ pos: "2nd", name: crPFin1.loser, confirmed: true });
+        } else if (crPGrp[0] && crPGrp[0].p > 0) {
+          cribPairsPositions.push({ pos: "1st (Group Leader)", name: crPGrp[0].name, confirmed: false });
+          if (crPGrp[1]) cribPairsPositions.push({ pos: "2nd (Group Runner-Up)", name: crPGrp[1].name, confirmed: false });
+        }
+        if (crPFin2) {
+          cribPairsPositions.push({ pos: "3rd", name: crPFin2.winner, confirmed: true });
+          cribPairsPositions.push({ pos: "4th", name: crPFin2.loser, confirmed: true });
+        }
+
+        const summary = [
+          {
+            title: "1-Eyed Jack Singles",
+            winner: ejF1 ? ejF1.winner : "TBC",
+            runnerUp: ejF1 ? ejF1.loser : "TBC",
+            confirmed: !!ejF1,
+          },
+          {
+            title: "1-Eyed Jack Pairs",
+            winner: ejPFin1 ? ejPFin1.winner : "TBC",
+            runnerUp: ejPFin1 ? ejPFin1.loser : "TBC",
+            confirmed: !!ejPFin1,
+          },
+          {
+            title: "Cribbage Singles",
+            winner: crF1 ? crF1.winner : "TBC",
+            runnerUp: crF1 ? crF1.loser : "TBC",
+            confirmed: !!crF1,
+          },
+          {
+            title: "Cribbage Pairs",
+            winner: crPFin1 ? crPFin1.winner : "TBC",
+            runnerUp: crPFin1 ? crPFin1.loser : "TBC",
+            confirmed: !!crPFin1,
+          },
         ];
-      }, [results, nights, getMatchDisplayNames, standingsByGroup]);
+
+        const positions = [
+          { title: "1-Eyed Jack Singles — Live Finishing Order", rows: ejSinglesPositions },
+          { title: "1-Eyed Jack Pairs — Live Finishing Order", rows: ejPairsPositions },
+          { title: "Cribbage Singles — Live Finishing Order", rows: cribSinglesPositions },
+          { title: "Cribbage Pairs — Live Finishing Order", rows: cribPairsPositions },
+        ];
+
+        return { championsSummary: summary, livePositionsByCompetition: positions };
+      }, [nights, results, getMatchDisplayNames, standingsByGroup]);
 
       const individualNames = useMemo(() => {
         const names = new Set();
@@ -751,7 +899,7 @@
         alert("All scores have been reset to zero.");
       };
 
-      // Smart Drop Out & Smart Reinstate (keeps past walkovers, clears today/future walkovers)
+      // Smart Drop Out & Smart Reinstate
       const toggleWithdrawn = (code) => {
         if (!isOrganiser) return;
         const currentlyOut = !!withdrawn[code];
@@ -780,7 +928,6 @@
                   }
                 }
               } else {
-                // Reinstate: keep walkovers on past Fridays, clear today & future walkovers
                 if (!isPastNight && results[m.id]?.isWalkover) {
                   updates[m.id] = null;
                 }
@@ -805,13 +952,13 @@
         db.ref("winter_league_2026/fridayDates").set(updated);
       };
 
-      // Randomize 1EJ pairs while keeping P1 (Nola & Pete) and R1 (Danny Reserve) fixed
+      // Shuffle 1EJ pairs P2-P6 while keeping P1 and R1 intact
       const randomize1EJPairs = () => {
         if (!isOrganiser) return;
         const pool = [
-          "Alan Mills", "Joy Goddard", "Anita Spencer", "Paul Almond",
-          "Colin Hobbs", "Karl Fairclough", "Dave Callaway", "Jonathan",
-          "Sue Priestley", "Graham Andrews"
+          "Sue Priestley", "Alan Mills", "Joy Goddard", "Colin Hobbs",
+          "Anita Spencer", "Paul Almond", "Karl Fairclough", "Graham Andrews",
+          "Dave Callaway", "Jonathan"
         ].sort(() => Math.random() - 0.5);
 
         const next = { ...participants };
@@ -838,7 +985,7 @@
         db.ref("winter_league_2026/participants").set(next);
       };
 
-      // Public member registration submission (no public entrant list exposed)
+      // Public member registration submission
       const handleMemberSignUp = (e) => {
         e.preventDefault();
         if (!signUpsOpen) return;
@@ -903,7 +1050,6 @@
           targetMap[roundIdx].push(...matchesArr);
         };
 
-        // 1. 1-Eyed Jack Singles (split into Grp A & Grp B if 8+)
         const ejSPlayers = signUpsList.filter((u) => u.games?.ejSingles).map((u) => u.name);
         if (ejSPlayers.length >= 2) {
           const splitIntoTwo = ejSPlayers.length >= 8;
@@ -945,7 +1091,6 @@
           }
         }
 
-        // 2. 1-Eyed Jack Pairs (100% random pairs; odd player placed in R1 reserve)
         const ejPPlayers = [...signUpsList.filter((u) => u.games?.ejPairs).map((u) => u.name)].sort(() => Math.random() - 0.5);
         if (ejPPlayers.length >= 4) {
           const pairCodes = [];
@@ -971,7 +1116,6 @@
           });
         }
 
-        // 3. Cribbage Singles
         const cribSPlayers = signUpsList.filter((u) => u.games?.cribSingles).map((u) => u.name);
         if (cribSPlayers.length >= 2) {
           const splitCrib = cribSPlayers.length >= 8;
@@ -1013,7 +1157,6 @@
           }
         }
 
-        // 4. Cribbage Pairs (100% random pairs)
         const cribPPlayers = [...signUpsList.filter((u) => u.games?.cribPairs).map((u) => u.name)].sort(() => Math.random() - 0.5);
         if (cribPPlayers.length >= 4) {
           const cpCodes = [];
@@ -1080,7 +1223,6 @@
         alert("New season fixtures generated and public sign-ups are now locked!");
       };
 
-      // Full Wipe for starting a brand new season next year
       const startNewSeasonFullWipe = () => {
         if (!isOrganiser) return;
         const c1 = window.confirm(
@@ -1106,6 +1248,7 @@
 
       // Export printable PDF with favicon.png and Winners / Runners-Up highlighted
       const exportStandingsPdf = () => {
+        if (!isOrganiser) return;
         const printWin = window.open("", "_blank", "width=900,height=700");
         if (!printWin) {
           alert("Please allow pop-ups to open the printable PDF standings sheet.");
@@ -1269,7 +1412,7 @@
             <div className="max-w-5xl mx-auto px-4 flex flex-wrap gap-1 border-t border-emerald-800">
               {[
                 { id: "schedule", label: "📅 Friday Waves & Scores" },
-                { id: "standings", label: "📊 Standings & PDF" },
+                { id: "standings", label: "📊 Standings" },
                 { id: "players", label: "👥 Players, Draw & Admin" },
                 ...(signUpsOpen || isOrganiser ? [{ id: "signup", label: signUpsOpen ? "✍️ Season Sign-Up" : "📝 Sign-Up (Closed)" }] : []),
               ].map((tab) => (
@@ -1487,38 +1630,75 @@
               </div>
             )}
 
-            {/* TAB 2: STANDINGS & PDF EXPORT */}
+            {/* TAB 2: STANDINGS (ORGANISER-ONLY SUMMARY, LIVE POSITIONS & PDF EXPORT) */}
             {activeTab === "standings" && (
               <div className="space-y-6">
                 <div className="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-wrap gap-3 items-center justify-between">
                   <div>
                     <strong>Points:</strong> Win 2–0 = <strong>3 pts</strong> • Win 2–1 = <strong>2 pts</strong> • Loss 1–2 = <strong>1 pt</strong> • Loss 0–2 = <strong>0 pts</strong>
                   </div>
-                  <button
-                    onClick={exportStandingsPdf}
-                    className="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg shadow-sm"
-                  >
-                    📄 Export Standings & Champions (PDF)
-                  </button>
+                  {isOrganiser && (
+                    <button
+                      onClick={exportStandingsPdf}
+                      className="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg shadow-sm"
+                    >
+                      📄 Export Standings & Champions (PDF)
+                    </button>
+                  )}
                 </div>
 
-                {/* Winners & Runners-Up Highlight Strip */}
-                <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
-                  <h2 className="text-sm font-bold text-amber-950 mb-3">🏆 Champions & Runners-Up Summary</h2>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {championsSummary.map((c) => (
-                      <div key={c.title} className="bg-white rounded-lg p-3 border border-amber-200/80 shadow-2xs">
-                        <div className="text-xs font-bold text-emerald-900 mb-1">{c.title}</div>
-                        <div className="text-xs sm:text-sm font-semibold text-slate-900">
-                          🥇 Winner: <span className="text-emerald-800">{c.winner}</span>
-                        </div>
-                        <div className="text-xs sm:text-sm text-slate-700">
-                          🥈 Runner-Up: <span>{c.runnerUp}</span>
-                        </div>
+                {/* ORGANISER-ONLY: Champions & Live Overall Finishing Positions */}
+                {isOrganiser && (
+                  <div className="space-y-4">
+                    <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
+                      <h2 className="text-sm font-bold text-amber-950 mb-3">🏆 Organiser Roll of Honour — Champions & Runners-Up</h2>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {championsSummary.map((c) => (
+                          <div key={c.title} className="bg-white rounded-lg p-3 border border-amber-200/80 shadow-2xs">
+                            <div className="text-xs font-bold text-emerald-900 mb-1 flex items-center justify-between">
+                              <span>{c.title}</span>
+                              {c.confirmed && (
+                                <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">Final Result</span>
+                              )}
+                            </div>
+                            <div className="text-xs sm:text-sm font-semibold text-slate-900">
+                              🥇 Winner: <span className="text-emerald-800">{c.winner}</span>
+                            </div>
+                            <div className="text-xs sm:text-sm text-slate-700">
+                              🥈 Runner-Up: <span>{c.runnerUp}</span>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
+
+                    <div className="bg-white border border-slate-200 rounded-xl p-4">
+                      <h2 className="text-sm font-bold text-slate-900 mb-3">📋 Organiser Live Overall Finishing Positions</h2>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {livePositionsByCompetition.map((comp) => (
+                          <div key={comp.title} className="bg-slate-50 rounded-lg p-3 border border-slate-200">
+                            <div className="text-xs font-bold text-slate-800 mb-2">{comp.title}</div>
+                            {comp.rows.length === 0 ? (
+                              <div className="text-xs text-slate-400 italic">No results recorded yet.</div>
+                            ) : (
+                              <ul className="space-y-1 text-xs">
+                                {comp.rows.map((item, i) => (
+                                  <li key={i} className="flex items-center justify-between gap-2">
+                                    <span className="font-bold text-emerald-900 w-24 shrink-0">{item.pos}</span>
+                                    <span className="font-medium text-slate-800 truncate flex-1">{item.name}</span>
+                                    {!item.confirmed && (
+                                      <span className="text-[10px] text-amber-700 bg-amber-100 px-1.5 py-0.2 rounded shrink-0">Live</span>
+                                    )}
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {standingsGroups.map((grp) => {
                   const rows = standingsByGroup[grp.id] || [];
@@ -1546,17 +1726,9 @@
                             {rows.map((r, idx) => {
                               const gd = r.gf - r.ga;
                               const isOut = !!withdrawn[r.code];
-                              const rowHighlight =
-                                idx === 0
-                                  ? "bg-amber-50/90 font-semibold"
-                                  : idx === 1
-                                  ? "bg-emerald-50/50"
-                                  : "";
                               return (
-                                <tr key={r.code} className={rowHighlight}>
-                                  <td className="py-2 px-3 font-bold text-slate-600">
-                                    {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx + 1}
-                                  </td>
+                                <tr key={r.code} className={idx < 2 ? "bg-emerald-50/40" : ""}>
+                                  <td className="py-2 px-3 font-bold text-slate-500">{idx + 1}</td>
                                   <td className="py-2 px-3 font-semibold text-slate-900">
                                     <span className="font-mono text-xs text-slate-400 mr-1.5">[{r.code}]</span>
                                     <span className={isOut ? "line-through text-slate-400" : ""}>{r.name}</span>
@@ -1589,13 +1761,11 @@
             {activeTab === "players" && (
               <div className="space-y-6">
                 {!isOrganiser && (
-                  <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-center justify-between gap-3">
-                    <p className="text-xs sm:text-sm text-amber-900">
-                      <strong>View-Only Mode:</strong> Unlock with your Organiser PIN to edit names, drop/reinstate players, shuffle pairs, reset scores, or manage new seasons.
-                    </p>
+                  <div className="bg-amber-50 border border-amber-200 px-4 py-3 rounded-xl flex items-center justify-between gap-3">
+                    <span className="text-xs sm:text-sm font-semibold text-amber-900">View-Only Mode</span>
                     <button
                       onClick={() => setShowPinModal(true)}
-                      className="shrink-0 bg-emerald-800 text-white text-xs font-semibold px-3 py-2 rounded-lg"
+                      className="shrink-0 bg-emerald-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg"
                     >
                       Unlock Admin
                     </button>
@@ -1845,7 +2015,7 @@
               </div>
             )}
 
-            {/* TAB 4: PUBLIC SIGN-UP FORM (ONLY SHOWN WHEN OPEN OR IN ORGANISER MODE) */}
+            {/* TAB 4: PUBLIC SIGN-UP FORM */}
             {activeTab === "signup" && (
               <div className="max-w-lg mx-auto bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                 <h2 className="text-lg font-bold text-emerald-950 mb-1">SOBG Winter Games — Player Sign-Up</h2>
