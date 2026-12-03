@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bowls Club Winter Games — 1-Eyed Jack & Cribbage</title>
+  <title>SOBG Winter Games Leagues — Southampton Old Bowling Green</title>
   <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SOBG Winter" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- React & Babel (Runs directly in browser with zero build tools) -->
+  <!-- React & Babel -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -20,6 +24,10 @@
 
   <style>
     body { background-color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff !important; }
+    }
   </style>
 </head>
 <body>
@@ -47,7 +55,7 @@
     const db = firebase.database();
 
     // =========================================================================
-    // 2. DEFAULT PARTICIPANTS, PAIRS & 9-FRIDAY CLASH-FREE WAVE SCHEDULE
+    // 2. DEFAULT SOBG 2026/27 PARTICIPANTS, PAIRS & SCHEDULE
     // =========================================================================
     const INITIAL_PARTICIPANTS = {
       // 1-Eyed Jack Singles - Group A (7)
@@ -65,14 +73,14 @@
       B4: "Sue Priestley",
       B5: "Graham Andrews",
       B6: "Anita Hart",
-      // 1-Eyed Jack Pairs (6 Fixed + 1 Reserve)
+      // 1-Eyed Jack Pairs (6 Active Pairs + Danny as Reserve R1)
       P1: "Nola Bayley & Pete Bayley",
-      P2: "Danny & Alan Mills",
-      P3: "Joy Goddard & Colin Hobbs",
-      P4: "Anita Spencer & Paul Almond",
-      P5: "Karl Fairclough & Graham Andrews",
-      P6: "Dave Callaway & Jonathan",
-      R1: "Sue Priestley (Reserve / Sub)",
+      P2: "Alan Mills & Joy Goddard",
+      P3: "Anita Spencer & Paul Almond",
+      P4: "Colin Hobbs & Karl Fairclough",
+      P5: "Dave Callaway & Jonathan",
+      P6: "Sue Priestley & Graham Andrews",
+      R1: "Danny (Organiser) — Reserve",
       // Cribbage Singles - Group A (5)
       CSA1: "Anita Spencer",
       CSA2: "Paul Almond",
@@ -334,8 +342,8 @@
             wave: "Wave 3 — Cribbage Pairs Finals",
             boards: "2 Cribbage Boards",
             matches: [
-              { id: "cr-p-fin-1", league: "cr_p_ko", p1: "1st Crib Pairs", p2: "2nd Crib Pairs", isKO: true },
-              { id: "cr-p-fin-2", league: "cr_p_ko", p1: "3rd Crib Pairs", p2: "4th Crib Pairs", isKO: true },
+              { id: "cr-p-fin-1", league: "cr_p_ko", p1: "1st Crib Pairs", p2: "2nd Crib Pairs", isKO: true, ko1: { src: "rank", grp: "cr_p", pos: 0 }, ko2: { src: "rank", grp: "cr_p", pos: 1 } },
+              { id: "cr-p-fin-2", league: "cr_p_ko", p1: "3rd Crib Pairs", p2: "4th Crib Pairs", isKO: true, ko1: { src: "rank", grp: "cr_p", pos: 2 }, ko2: { src: "rank", grp: "cr_p", pos: 3 } },
             ],
           },
         ],
@@ -347,29 +355,29 @@
             wave: "Wave 1 — 1-Eyed Jack Singles Classification Semis",
             boards: "6 Boards (All 13 Ranked • 7th Grp A Bye)",
             matches: [
-              { id: "1ej-s-sf1", league: "1ej_s_ko", p1: "1st Grp A", p2: "2nd Grp B", isKO: true },
-              { id: "1ej-s-sf2", league: "1ej_s_ko", p1: "1st Grp B", p2: "2nd Grp A", isKO: true },
-              { id: "1ej-s-sf3", league: "1ej_s_ko", p1: "3rd Grp A", p2: "4th Grp B", isKO: true },
-              { id: "1ej-s-sf4", league: "1ej_s_ko", p1: "3rd Grp B", p2: "4th Grp A", isKO: true },
-              { id: "1ej-s-sf5", league: "1ej_s_ko", p1: "5th Grp A", p2: "6th Grp B", isKO: true },
-              { id: "1ej-s-sf6", league: "1ej_s_ko", p1: "5th Grp B", p2: "6th Grp A", isKO: true },
+              { id: "1ej-s-sf1", league: "1ej_s_ko", p1: "1st Grp A", p2: "2nd Grp B", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 0 }, ko2: { src: "rank", grp: "1ej_sb", pos: 1 } },
+              { id: "1ej-s-sf2", league: "1ej_s_ko", p1: "1st Grp B", p2: "2nd Grp A", isKO: true, ko1: { src: "rank", grp: "1ej_sb", pos: 0 }, ko2: { src: "rank", grp: "1ej_sa", pos: 1 } },
+              { id: "1ej-s-sf3", league: "1ej_s_ko", p1: "3rd Grp A", p2: "4th Grp B", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 2 }, ko2: { src: "rank", grp: "1ej_sb", pos: 3 } },
+              { id: "1ej-s-sf4", league: "1ej_s_ko", p1: "3rd Grp B", p2: "4th Grp A", isKO: true, ko1: { src: "rank", grp: "1ej_sb", pos: 2 }, ko2: { src: "rank", grp: "1ej_sa", pos: 3 } },
+              { id: "1ej-s-sf5", league: "1ej_s_ko", p1: "5th Grp A", p2: "6th Grp B", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 4 }, ko2: { src: "rank", grp: "1ej_sb", pos: 5 } },
+              { id: "1ej-s-sf6", league: "1ej_s_ko", p1: "5th Grp B", p2: "6th Grp A", isKO: true, ko1: { src: "rank", grp: "1ej_sb", pos: 4 }, ko2: { src: "rank", grp: "1ej_sa", pos: 5 } },
             ],
           },
           {
             wave: "Wave 2 — 1-Eyed Jack Pairs Finals",
             boards: "3 Boards",
             matches: [
-              { id: "1ej-p-fin-1", league: "1ej_p_ko", p1: "1st 1EJ Pairs", p2: "2nd 1EJ Pairs", isKO: true },
-              { id: "1ej-p-fin-2", league: "1ej_p_ko", p1: "3rd 1EJ Pairs", p2: "4th 1EJ Pairs", isKO: true },
-              { id: "1ej-p-fin-3", league: "1ej_p_ko", p1: "5th 1EJ Pairs", p2: "6th 1EJ Pairs", isKO: true },
+              { id: "1ej-p-fin-1", league: "1ej_p_ko", p1: "1st 1EJ Pairs", p2: "2nd 1EJ Pairs", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 0 }, ko2: { src: "rank", grp: "1ej_p", pos: 1 } },
+              { id: "1ej-p-fin-2", league: "1ej_p_ko", p1: "3rd 1EJ Pairs", p2: "4th 1EJ Pairs", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 2 }, ko2: { src: "rank", grp: "1ej_p", pos: 3 } },
+              { id: "1ej-p-fin-3", league: "1ej_p_ko", p1: "5th 1EJ Pairs", p2: "6th 1EJ Pairs", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 4 }, ko2: { src: "rank", grp: "1ej_p", pos: 5 } },
             ],
           },
           {
             wave: "Wave 3 — Cribbage Singles Semi-Finals",
             boards: "2 Cribbage Boards",
             matches: [
-              { id: "cr-s-sf1", league: "cr_s_ko", p1: "1st Crib Grp A", p2: "2nd Crib Grp B", isKO: true },
-              { id: "cr-s-sf2", league: "cr_s_ko", p1: "1st Crib Grp B", p2: "2nd Crib Grp A", isKO: true },
+              { id: "cr-s-sf1", league: "cr_s_ko", p1: "1st Crib Grp A", p2: "2nd Crib Grp B", isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 0 }, ko2: { src: "rank", grp: "cr_sb", pos: 1 } },
+              { id: "cr-s-sf2", league: "cr_s_ko", p1: "1st Crib Grp B", p2: "2nd Crib Grp A", isKO: true, ko1: { src: "rank", grp: "cr_sb", pos: 0 }, ko2: { src: "rank", grp: "cr_sa", pos: 1 } },
             ],
           },
         ],
@@ -381,20 +389,20 @@
             wave: "Wave 1 — 1-Eyed Jack Singles Finals (All 13 Positions)",
             boards: "6 Boards",
             matches: [
-              { id: "1ej-s-f1", league: "1ej_s_ko", p1: "Winner 1v2 A/B", p2: "Winner 1v2 B/A (1st/2nd)", isKO: true },
-              { id: "1ej-s-f2", league: "1ej_s_ko", p1: "Loser 1v2 A/B", p2: "Loser 1v2 B/A (3rd/4th)", isKO: true },
-              { id: "1ej-s-f3", league: "1ej_s_ko", p1: "Winner 3v4 A/B", p2: "Winner 3v4 B/A (5th/6th)", isKO: true },
-              { id: "1ej-s-f4", league: "1ej_s_ko", p1: "Loser 3v4 A/B", p2: "Loser 3v4 B/A (7th/8th)", isKO: true },
-              { id: "1ej-s-f5", league: "1ej_s_ko", p1: "Winner 5v6 A/B", p2: "Winner 5v6 B/A (9th/10th)", isKO: true },
-              { id: "1ej-s-f6", league: "1ej_s_ko", p1: "7th Grp A", p2: "Lower 5v6 Loser (12th/13th)", isKO: true },
+              { id: "1ej-s-f1", league: "1ej_s_ko", p1: "Winner SF1", p2: "Winner SF2 (1st/2nd)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf1", outcome: "win" }, ko2: { src: "outcome", matchId: "1ej-s-sf2", outcome: "win" } },
+              { id: "1ej-s-f2", league: "1ej_s_ko", p1: "Loser SF1", p2: "Loser SF2 (3rd/4th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf1", outcome: "lose" }, ko2: { src: "outcome", matchId: "1ej-s-sf2", outcome: "lose" } },
+              { id: "1ej-s-f3", league: "1ej_s_ko", p1: "Winner SF3", p2: "Winner SF4 (5th/6th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf3", outcome: "win" }, ko2: { src: "outcome", matchId: "1ej-s-sf4", outcome: "win" } },
+              { id: "1ej-s-f4", league: "1ej_s_ko", p1: "Loser SF3", p2: "Loser SF4 (7th/8th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf3", outcome: "lose" }, ko2: { src: "outcome", matchId: "1ej-s-sf4", outcome: "lose" } },
+              { id: "1ej-s-f5", league: "1ej_s_ko", p1: "Winner SF5", p2: "Winner SF6 (9th/10th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf5", outcome: "win" }, ko2: { src: "outcome", matchId: "1ej-s-sf6", outcome: "win" } },
+              { id: "1ej-s-f6", league: "1ej_s_ko", p1: "7th Grp A", p2: "Loser SF6 (12th/13th)", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 6 }, ko2: { src: "outcome", matchId: "1ej-s-sf6", outcome: "lose" } },
             ],
           },
           {
             wave: "Wave 2 — Cribbage Singles Grand Final",
             boards: "2 Cribbage Boards",
             matches: [
-              { id: "cr-s-f1", league: "cr_s_ko", p1: "Winner SF1", p2: "Winner SF2 (1st/2nd)", isKO: true },
-              { id: "cr-s-f2", league: "cr_s_ko", p1: "Loser SF1", p2: "Loser SF2 (3rd/4th)", isKO: true },
+              { id: "cr-s-f1", league: "cr_s_ko", p1: "Winner SF1", p2: "Winner SF2 (1st/2nd)", isKO: true, ko1: { src: "outcome", matchId: "cr-s-sf1", outcome: "win" }, ko2: { src: "outcome", matchId: "cr-s-sf2", outcome: "win" } },
+              { id: "cr-s-f2", league: "cr_s_ko", p1: "Loser SF1", p2: "Loser SF2 (3rd/4th)", isKO: true, ko1: { src: "outcome", matchId: "cr-s-sf1", outcome: "lose" }, ko2: { src: "outcome", matchId: "cr-s-sf2", outcome: "lose" } },
             ],
           },
         ],
@@ -414,7 +422,7 @@
       "cr_p_ko": { label: "Crib Pairs Final",   badge: "bg-rose-100 text-rose-800" },
     };
 
-    const STANDINGS_GROUPS = [
+    const DEFAULT_STANDINGS_GROUPS = [
       { id: "1ej_sa", title: "1-Eyed Jack Singles — Group A", codes: ["A1","A2","A3","A4","A5","A6","A7"] },
       { id: "1ej_sb", title: "1-Eyed Jack Singles — Group B", codes: ["B1","B2","B3","B4","B5","B6"] },
       { id: "1ej_p",  title: "1-Eyed Jack Pairs",             codes: ["P1","P2","P3","P4","P5","P6"] },
@@ -424,13 +432,50 @@
     ];
 
     function formatDateNice(isoStr) {
+      if (!isoStr) return "TBC";
       const d = new Date(isoStr + "T12:00:00");
       return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    }
+
+    function getTodayIso() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    // Round-robin generator for any list of entrant codes
+    function generateRoundRobinPairs(codes) {
+      const list = [...codes];
+      const hasBye = list.length % 2 === 1;
+      if (hasBye) list.push("BYE");
+      const n = list.length;
+      const rounds = [];
+      const arr = [...list];
+      for (let r = 0; r < n - 1; r++) {
+        const pairs = [];
+        let bye = null;
+        for (let i = 0; i < n / 2; i++) {
+          const a = arr[i];
+          const b = arr[n - 1 - i];
+          if (a === "BYE") bye = b;
+          else if (b === "BYE") bye = a;
+          else pairs.push([a, b]);
+        }
+        rounds.push({ pairs, bye });
+        const fixed = arr[0];
+        const rest = arr.slice(1);
+        rest.unshift(rest.pop());
+        arr.splice(0, arr.length, fixed, ...rest);
+      }
+      return rounds;
     }
 
     function App() {
       const [activeTab, setActiveTab] = useState("schedule");
       const [participants, setParticipants] = useState(INITIAL_PARTICIPANTS);
+      const [nights, setNights] = useState(NIGHTS_TEMPLATE);
+      const [standingsGroups, setStandingsGroups] = useState(DEFAULT_STANDINGS_GROUPS);
       const [results, setResults] = useState({});
       const [withdrawn, setWithdrawn] = useState({});
       const [fridayDates, setFridayDates] = useState(BASE_FRIDAY_DATES);
@@ -445,6 +490,30 @@
       const [editingName, setEditingName] = useState("");
       const [dbConnected, setDbConnected] = useState(false);
 
+      // Sign-up & New Season Wizard states (dormant/closed for active 2026/27 season)
+      const [signUpsOpen, setSignUpsOpen] = useState(false);
+      const [signUpsList, setSignUpsList] = useState([]);
+      const [regName, setRegName] = useState("");
+      const [regGames, setRegGames] = useState({
+        ejSingles: false,
+        ejPairs: false,
+        cribSingles: false,
+        cribPairs: false,
+      });
+      const [regSubmitted, setRegSubmitted] = useState(false);
+      const [manualName, setManualName] = useState("");
+      const [manualGames, setManualGames] = useState({
+        ejSingles: true,
+        ejPairs: false,
+        cribSingles: false,
+        cribPairs: false,
+      });
+      const [genDatesText, setGenDatesText] = useState(BASE_FRIDAY_DATES.join(", "));
+
+      // Collapsible week states
+      const [expandedNights, setExpandedNights] = useState({});
+      const [initializedCollapse, setInitializedCollapse] = useState(false);
+
       // Sync with Firebase Realtime Database
       useEffect(() => {
         const leagueRef = db.ref("winter_league_2026");
@@ -452,169 +521,79 @@
           setDbConnected(true);
           const data = snapshot.val();
           if (data) {
-            if (data.participants) setParticipants({ ...INITIAL_PARTICIPANTS, ...data.participants });
-            if (data.results) setResults(data.results);
-            else setResults({});
-            if (data.withdrawn) setWithdrawn(data.withdrawn);
-            else setWithdrawn({});
-            if (data.fridayDates && Array.isArray(data.fridayDates)) setFridayDates(data.fridayDates);
+            if (data.participants) setParticipants(data.participants);
+            if (Array.isArray(data.nights) && data.nights.length > 0) setNights(data.nights);
+            else setNights(NIGHTS_TEMPLATE);
+            if (Array.isArray(data.standingsGroups) && data.standingsGroups.length > 0) {
+              setStandingsGroups(data.standingsGroups);
+            } else {
+              setStandingsGroups(DEFAULT_STANDINGS_GROUPS);
+            }
+            setResults(data.results || {});
+            setWithdrawn(data.withdrawn || {});
+            if (Array.isArray(data.fridayDates) && data.fridayDates.length > 0) {
+              setFridayDates(data.fridayDates);
+              setGenDatesText(data.fridayDates.join(", "));
+            }
             if (data.organiserPin) setOrganiserPin(String(data.organiserPin));
+            setSignUpsOpen(!!data.signUpsOpen);
+            if (data.signUps) {
+              const arr = Object.entries(data.signUps).map(([id, val]) => ({ id, ...val }));
+              setSignUpsList(arr);
+            } else {
+              setSignUpsList([]);
+            }
           } else {
             leagueRef.set({
               participants: INITIAL_PARTICIPANTS,
+              nights: NIGHTS_TEMPLATE,
+              standingsGroups: DEFAULT_STANDINGS_GROUPS,
               fridayDates: BASE_FRIDAY_DATES,
               organiserPin: "1234",
+              signUpsOpen: false,
             });
           }
         });
         return () => leagueRef.off("value", onVal);
       }, []);
 
-      const resolveName = (code) => participants[code] || code;
-
-      const individualNames = useMemo(() => {
-        const set = new Set([
-          "Danny (Organiser)", "Alan Mills", "Joy Goddard", "Anita Spencer",
-          "Paul Almond", "Colin Hobbs", "Karl Fairclough", "Dave Callaway",
-          "Jonathan", "Dave Priestley", "Sue Priestley", "Graham Andrews",
-          "Anita Hart", "Nola Bayley", "Pete Bayley", "Paul Spencer", "Graham Hart"
-        ]);
-        return Array.from(set).sort();
-      }, []);
-
-      const matchIncludesPlayer = (m, playerName) => {
-        if (playerName === "ALL") return true;
-        const n1 = resolveName(m.p1).toLowerCase();
-        const n2 = resolveName(m.p2).toLowerCase();
-        const target = playerName.toLowerCase().split(" ")[0];
-        if (playerName === "Anita Spencer") return n1.includes("anita spencer") || n2.includes("anita spencer");
-        if (playerName === "Anita Hart") return n1.includes("anita hart") || n2.includes("anita hart");
-        if (playerName === "Dave Callaway") return n1.includes("dave callaway") || n2.includes("dave callaway");
-        if (playerName === "Dave Priestley") return n1.includes("dave priestley") || n2.includes("dave priestley");
-        if (playerName === "Paul Almond") return n1.includes("paul almond") || n2.includes("paul almond");
-        if (playerName === "Paul Spencer") return n1.includes("paul spencer") || n2.includes("paul spencer");
-        if (playerName === "Graham Andrews") return n1.includes("graham andrews") || n2.includes("graham andrews");
-        if (playerName === "Graham Hart") return n1.includes("graham hart") || n2.includes("graham hart");
-        return n1.includes(target) || n2.includes(target);
-      };
-
-      const saveMatchResult = (matchId, s1, s2, isWalkover = false) => {
-        db.ref(`winter_league_2026/results/${matchId}`).set({
-          s1,
-          s2,
-          isWalkover,
-          updatedAt: Date.now(),
+      // Auto-expand current or next upcoming Friday on initial load
+      useEffect(() => {
+        if (initializedCollapse || fridayDates.length === 0) return;
+        const today = getTodayIso();
+        let targetIdx = fridayDates.findIndex((d) => d >= today);
+        if (targetIdx === -1) targetIdx = fridayDates.length - 1;
+        const nextExpanded = {};
+        fridayDates.forEach((_, idx) => {
+          nextExpanded[idx] = idx === targetIdx;
         });
-        setSelectedMatch(null);
+        setExpandedNights(nextExpanded);
+        setInitializedCollapse(true);
+      }, [fridayDates, initializedCollapse]);
+
+      const toggleNightCollapse = (idx) => {
+        setExpandedNights((prev) => ({ ...prev, [idx]: !prev[idx] }));
       };
 
-      const clearMatchResult = (matchId) => {
-        if (!isOrganiser) return;
-        db.ref(`winter_league_2026/results/${matchId}`).remove();
-        setSelectedMatch(null);
+      const setAllNightsExpanded = (open) => {
+        const next = {};
+        fridayDates.forEach((_, idx) => { next[idx] = open; });
+        setExpandedNights(next);
       };
 
-      // BIG RED BUTTON: Reset all match scores & withdrawal flags
-      const resetAllSeasonScores = () => {
-        if (!isOrganiser) return;
-        const firstCheck = window.confirm(
-          "⚠️ RESET ALL SCORES?\n\nThis will permanently wipe EVERY recorded match score and withdrawal status across all 4 leagues so you can start fresh.\n\n(Your player names and pairs draw will NOT be deleted.)\n\nContinue?"
-        );
-        if (!firstCheck) return;
-
-        const secondCheck = window.confirm(
-          "Are you 100% sure? This cannot be undone."
-        );
-        if (!secondCheck) return;
-
-        db.ref("winter_league_2026/results").remove();
-        db.ref("winter_league_2026/withdrawn").remove();
-        alert("All scores have been wiped clean!");
-      };
-
-      const toggleWithdrawn = (code) => {
-        if (!isOrganiser) return;
-        const currentlyOut = !!withdrawn[code];
-        const nextOut = !currentlyOut;
-        db.ref(`winter_league_2026/withdrawn/${code}`).set(nextOut ? true : null);
-
-        if (nextOut) {
-          const updates = {};
-          NIGHTS_TEMPLATE.forEach((n) => {
-            n.waves.forEach((w) => {
-              w.matches.forEach((m) => {
-                if (!m.isKO && !results[m.id]) {
-                  if (m.p1 === code) {
-                    updates[m.id] = { s1: 0, s2: 2, isWalkover: true, updatedAt: Date.now() };
-                  } else if (m.p2 === code) {
-                    updates[m.id] = { s1: 2, s2: 0, isWalkover: true, updatedAt: Date.now() };
-                  }
-                }
-              });
-            });
-          });
-          if (Object.keys(updates).length > 0) {
-            db.ref("winter_league_2026/results").update(updates);
-          }
-        }
-      };
-
-      const shiftDatesFromNight = (nightIdx, deltaDays) => {
-        if (!isOrganiser) return;
-        const updated = fridayDates.map((dStr, idx) => {
-          if (idx < nightIdx) return dStr;
-          const d = new Date(dStr + "T12:00:00");
-          d.setDate(d.getDate() + deltaDays);
-          return d.toISOString().slice(0, 10);
-        });
-        db.ref("winter_league_2026/fridayDates").set(updated);
-      };
-
-      const randomize1EJPairs = () => {
-        if (!isOrganiser) return;
-        const pool = [
-          "Danny (Organiser)", "Alan Mills", "Joy Goddard", "Anita Spencer",
-          "Paul Almond", "Colin Hobbs", "Karl Fairclough", "Dave Callaway",
-          "Jonathan", "Sue Priestley", "Graham Andrews"
-        ].sort(() => Math.random() - 0.5);
-
-        const next = { ...participants };
-        next.P2 = `${pool[0]} & ${pool[1]}`;
-        next.P3 = `${pool[2]} & ${pool[3]}`;
-        next.P4 = `${pool[4]} & ${pool[5]}`;
-        next.P5 = `${pool[6]} & ${pool[7]}`;
-        next.P6 = `${pool[8]} & ${pool[9]}`;
-        next.R1 = `${pool[10]} (Reserve / Sub)`;
-        db.ref("winter_league_2026/participants").set(next);
-      };
-
-      const randomizeCribPairs = () => {
-        if (!isOrganiser) return;
-        const pool = [
-          "Anita Spencer", "Colin Hobbs", "Karl Fairclough", "Dave Callaway",
-          "Jonathan", "Dave Priestley", "Sue Priestley", "Graham Hart"
-        ].sort(() => Math.random() - 0.5);
-
-        const next = { ...participants };
-        next.CP1 = `${pool[0]} & ${pool[1]}`;
-        next.CP2 = `${pool[2]} & ${pool[3]}`;
-        next.CP3 = `${pool[4]} & ${pool[5]}`;
-        next.CP4 = `${pool[6]} & ${pool[7]}`;
-        db.ref("winter_league_2026/participants").set(next);
-      };
-
+      // Calculate standings tables
       const standingsByGroup = useMemo(() => {
         const out = {};
-        STANDINGS_GROUPS.forEach((grp) => {
+        standingsGroups.forEach((grp) => {
           const stats = {};
           grp.codes.forEach((c) => {
-            stats[c] = { code: c, name: resolveName(c), p: 0, w20: 0, w21: 0, l12: 0, l02: 0, gf: 0, ga: 0, pts: 0 };
+            stats[c] = { code: c, name: participants[c] || c, p: 0, w20: 0, w21: 0, l12: 0, l02: 0, gf: 0, ga: 0, pts: 0 };
           });
 
-          NIGHTS_TEMPLATE.forEach((n) => {
+          nights.forEach((n) => {
             n.waves.forEach((w) => {
               w.matches.forEach((m) => {
-                if (m.league === grp.id && results[m.id]) {
+                if (!m.isKO && m.league === grp.id && results[m.id]) {
                   const { s1, s2 } = results[m.id];
                   const t1 = stats[m.p1];
                   const t2 = stats[m.p2];
@@ -641,7 +620,596 @@
           });
         });
         return out;
-      }, [participants, results]);
+      }, [participants, results, nights, standingsGroups]);
+
+      // Helper to resolve live names for any match (including knockout auto-population)
+      const getMatchDisplayNames = useMemo(() => {
+        const matchLookup = {};
+        nights.forEach((n) => {
+          n.waves.forEach((w) => {
+            w.matches.forEach((m) => {
+              matchLookup[m.id] = m;
+            });
+          });
+        });
+
+        const resolveKoSlot = (spec, fallbackLabel) => {
+          if (!spec) return fallbackLabel;
+          if (spec.src === "rank") {
+            const rows = standingsByGroup[spec.grp];
+            if (!rows || !rows[spec.pos]) return fallbackLabel;
+            const hasAnyPlayed = rows.some((r) => r.p > 0);
+            return hasAnyPlayed ? rows[spec.pos].name : fallbackLabel;
+          }
+          if (spec.src === "outcome") {
+            const res = results[spec.matchId];
+            const srcMatch = matchLookup[spec.matchId];
+            if (!res || !srcMatch) return fallbackLabel;
+            const names = getMatchDisplayNames(srcMatch);
+            const p1Won = res.s1 > res.s2;
+            if (spec.outcome === "win") return p1Won ? names.name1 : names.name2;
+            if (spec.outcome === "lose") return p1Won ? names.name2 : names.name1;
+          }
+          return fallbackLabel;
+        };
+
+        const getMatchDisplayNamesInner = (m) => {
+          if (!m.isKO) {
+            return {
+              name1: participants[m.p1] || m.p1,
+              name2: participants[m.p2] || m.p2,
+            };
+          }
+          return {
+            name1: resolveKoSlot(m.ko1, m.p1),
+            name2: resolveKoSlot(m.ko2, m.p2),
+          };
+        };
+
+        return getMatchDisplayNamesInner;
+      }, [nights, standingsByGroup, results, participants]);
+
+      // Determine Winners & Runners-Up for PDF & Roll of Honour
+      const championsSummary = useMemo(() => {
+        const findFinal = (id, rankGrp) => {
+          const res = results[id];
+          let matchObj = null;
+          nights.forEach((n) => n.waves.forEach((w) => w.matches.forEach((m) => { if (m.id === id) matchObj = m; })));
+          if (res && matchObj) {
+            const names = getMatchDisplayNames(matchObj);
+            const p1Won = res.s1 > res.s2;
+            return {
+              winner: p1Won ? names.name1 : names.name2,
+              runnerUp: p1Won ? names.name2 : names.name1,
+              confirmed: true,
+            };
+          }
+          const grpRows = standingsByGroup[rankGrp];
+          if (grpRows && grpRows.length >= 2 && grpRows.some((r) => r.p > 0)) {
+            return {
+              winner: grpRows[0].name,
+              runnerUp: grpRows[1].name,
+              confirmed: false,
+            };
+          }
+          return { winner: "TBC", runnerUp: "TBC", confirmed: false };
+        };
+
+        return [
+          { title: "1-Eyed Jack Singles", ...findFinal("1ej-s-f1", "1ej_sa") },
+          { title: "1-Eyed Jack Pairs", ...findFinal("1ej-p-fin-1", "1ej_p") },
+          { title: "Cribbage Singles", ...findFinal("cr-s-f1", "cr_sa") },
+          { title: "Cribbage Pairs", ...findFinal("cr-p-fin-1", "cr_p") },
+        ];
+      }, [results, nights, getMatchDisplayNames, standingsByGroup]);
+
+      const individualNames = useMemo(() => {
+        const names = new Set();
+        Object.values(participants).forEach((val) => {
+          val.split("&").forEach((part) => {
+            const cleaned = part.replace(/\(.*?\)/g, "").replace(/—.*$/, "").trim();
+            if (cleaned) names.add(cleaned);
+          });
+        });
+        return Array.from(names).sort();
+      }, [participants]);
+
+      const matchIncludesPlayer = (m, playerName) => {
+        if (playerName === "ALL") return true;
+        const { name1, name2 } = getMatchDisplayNames(m);
+        const target = playerName.toLowerCase();
+        return name1.toLowerCase().includes(target) || name2.toLowerCase().includes(target);
+      };
+
+      const saveMatchResult = (matchId, s1, s2, isWalkover = false) => {
+        db.ref(`winter_league_2026/results/${matchId}`).set({
+          s1,
+          s2,
+          isWalkover,
+          updatedAt: Date.now(),
+        });
+        setSelectedMatch(null);
+      };
+
+      const clearMatchResult = (matchId) => {
+        if (!isOrganiser) return;
+        db.ref(`winter_league_2026/results/${matchId}`).remove();
+        setSelectedMatch(null);
+      };
+
+      const resetAllSeasonScores = () => {
+        if (!isOrganiser) return;
+        const firstCheck = window.confirm(
+          "⚠️ RESET ALL SCORES?\n\nThis will wipe every recorded match score and withdrawal flag so standings return to 0.\n\n(Your player/pair names and fixtures stay intact.)\n\nContinue?"
+        );
+        if (!firstCheck) return;
+        const secondCheck = window.confirm("Are you 100% sure you want to wipe all scores?");
+        if (!secondCheck) return;
+
+        db.ref("winter_league_2026/results").remove();
+        db.ref("winter_league_2026/withdrawn").remove();
+        alert("All scores have been reset to zero.");
+      };
+
+      // Smart Drop Out & Smart Reinstate (keeps past walkovers, clears today/future walkovers)
+      const toggleWithdrawn = (code) => {
+        if (!isOrganiser) return;
+        const currentlyOut = !!withdrawn[code];
+        const nextOut = !currentlyOut;
+        db.ref(`winter_league_2026/withdrawn/${code}`).set(nextOut ? true : null);
+
+        const today = getTodayIso();
+        const updates = {};
+
+        nights.forEach((n, nightIdx) => {
+          const nightDate = fridayDates[nightIdx] || "";
+          const isPastNight = nightDate && nightDate < today;
+
+          n.waves.forEach((w) => {
+            w.matches.forEach((m) => {
+              if (m.isKO) return;
+              const involvesCode = m.p1 === code || m.p2 === code;
+              if (!involvesCode) return;
+
+              if (nextOut) {
+                if (!results[m.id]) {
+                  if (m.p1 === code) {
+                    updates[m.id] = { s1: 0, s2: 2, isWalkover: true, updatedAt: Date.now() };
+                  } else if (m.p2 === code) {
+                    updates[m.id] = { s1: 2, s2: 0, isWalkover: true, updatedAt: Date.now() };
+                  }
+                }
+              } else {
+                // Reinstate: keep walkovers on past Fridays, clear today & future walkovers
+                if (!isPastNight && results[m.id]?.isWalkover) {
+                  updates[m.id] = null;
+                }
+              }
+            });
+          });
+        });
+
+        if (Object.keys(updates).length > 0) {
+          db.ref("winter_league_2026/results").update(updates);
+        }
+      };
+
+      const shiftDatesFromNight = (nightIdx, deltaDays) => {
+        if (!isOrganiser) return;
+        const updated = fridayDates.map((dStr, idx) => {
+          if (idx < nightIdx) return dStr;
+          const d = new Date(dStr + "T12:00:00");
+          d.setDate(d.getDate() + deltaDays);
+          return d.toISOString().slice(0, 10);
+        });
+        db.ref("winter_league_2026/fridayDates").set(updated);
+      };
+
+      // Randomize 1EJ pairs while keeping P1 (Nola & Pete) and R1 (Danny Reserve) fixed
+      const randomize1EJPairs = () => {
+        if (!isOrganiser) return;
+        const pool = [
+          "Alan Mills", "Joy Goddard", "Anita Spencer", "Paul Almond",
+          "Colin Hobbs", "Karl Fairclough", "Dave Callaway", "Jonathan",
+          "Sue Priestley", "Graham Andrews"
+        ].sort(() => Math.random() - 0.5);
+
+        const next = { ...participants };
+        next.P2 = `${pool[0]} & ${pool[1]}`;
+        next.P3 = `${pool[2]} & ${pool[3]}`;
+        next.P4 = `${pool[4]} & ${pool[5]}`;
+        next.P5 = `${pool[6]} & ${pool[7]}`;
+        next.P6 = `${pool[8]} & ${pool[9]}`;
+        db.ref("winter_league_2026/participants").set(next);
+      };
+
+      const randomizeCribPairs = () => {
+        if (!isOrganiser) return;
+        const pool = [
+          "Anita Spencer", "Colin Hobbs", "Karl Fairclough", "Dave Callaway",
+          "Jonathan", "Dave Priestley", "Sue Priestley", "Graham Hart"
+        ].sort(() => Math.random() - 0.5);
+
+        const next = { ...participants };
+        next.CP1 = `${pool[0]} & ${pool[1]}`;
+        next.CP2 = `${pool[2]} & ${pool[3]}`;
+        next.CP3 = `${pool[4]} & ${pool[5]}`;
+        next.CP4 = `${pool[6]} & ${pool[7]}`;
+        db.ref("winter_league_2026/participants").set(next);
+      };
+
+      // Public member registration submission (no public entrant list exposed)
+      const handleMemberSignUp = (e) => {
+        e.preventDefault();
+        if (!signUpsOpen) return;
+        const trimmed = regName.trim();
+        if (!trimmed) return;
+        const selectedCount = Object.values(regGames).filter(Boolean).length;
+        if (selectedCount === 0) {
+          alert("Please tick at least one game you'd like to play.");
+          return;
+        }
+        db.ref("winter_league_2026/signUps").push({
+          name: trimmed,
+          games: regGames,
+          createdAt: Date.now(),
+        });
+        setRegName("");
+        setRegGames({ ejSingles: false, ejPairs: false, cribSingles: false, cribPairs: false });
+        setRegSubmitted(true);
+      };
+
+      const handleManualAddEntrant = (e) => {
+        e.preventDefault();
+        if (!isOrganiser || !manualName.trim()) return;
+        db.ref("winter_league_2026/signUps").push({
+          name: manualName.trim(),
+          games: manualGames,
+          createdAt: Date.now(),
+        });
+        setManualName("");
+      };
+
+      // Generate new season fixtures from collected sign-ups & custom Friday dates
+      const generateSeasonFromSignUps = () => {
+        if (!isOrganiser) return;
+        if (signUpsList.length === 0) {
+          alert("No sign-ups recorded yet.");
+          return;
+        }
+        const parsedDates = genDatesText
+          .split(",")
+          .map((s) => s.trim())
+          .filter((s) => /^\d{4}-\d{2}-\d{2}$/.test(s));
+
+        if (parsedDates.length === 0) {
+          alert("Please enter at least one valid Friday date in YYYY-MM-DD format (comma-separated).");
+          return;
+        }
+
+        const ok = window.confirm(
+          `Generate new season schedule across ${parsedDates.length} date(s) from ${signUpsList.length} registered player(s)?\n\nThis will lock public sign-ups and overwrite current fixtures.`
+        );
+        if (!ok) return;
+
+        const nextParticipants = {};
+        const nextGroups = [];
+        const wave1ByRound = {};
+        const wave2ByRound = {};
+        const wave3ByRound = {};
+
+        const addRoundMatches = (targetMap, roundIdx, matchesArr) => {
+          if (!targetMap[roundIdx]) targetMap[roundIdx] = [];
+          targetMap[roundIdx].push(...matchesArr);
+        };
+
+        // 1. 1-Eyed Jack Singles (split into Grp A & Grp B if 8+)
+        const ejSPlayers = signUpsList.filter((u) => u.games?.ejSingles).map((u) => u.name);
+        if (ejSPlayers.length >= 2) {
+          const splitIntoTwo = ejSPlayers.length >= 8;
+          const grpA = splitIntoTwo ? ejSPlayers.slice(0, Math.ceil(ejSPlayers.length / 2)) : ejSPlayers;
+          const grpB = splitIntoTwo ? ejSPlayers.slice(Math.ceil(ejSPlayers.length / 2)) : [];
+
+          const codesA = grpA.map((name, idx) => {
+            const code = `A${idx + 1}`;
+            nextParticipants[code] = name;
+            return code;
+          });
+          nextGroups.push({ id: "1ej_sa", title: "1-Eyed Jack Singles — Group A", codes: codesA });
+          generateRoundRobinPairs(codesA).forEach((rnd, rIdx) => {
+            const ms = rnd.pairs.map(([p1, p2], mIdx) => ({
+              id: `gen-1ejsa-r${rIdx + 1}-${mIdx + 1}`,
+              league: "1ej_sa",
+              p1,
+              p2,
+            }));
+            addRoundMatches(wave1ByRound, rIdx, ms);
+          });
+
+          if (grpB.length >= 2) {
+            const codesB = grpB.map((name, idx) => {
+              const code = `B${idx + 1}`;
+              nextParticipants[code] = name;
+              return code;
+            });
+            nextGroups.push({ id: "1ej_sb", title: "1-Eyed Jack Singles — Group B", codes: codesB });
+            generateRoundRobinPairs(codesB).forEach((rnd, rIdx) => {
+              const ms = rnd.pairs.map(([p1, p2], mIdx) => ({
+                id: `gen-1ejsb-r${rIdx + 1}-${mIdx + 1}`,
+                league: "1ej_sb",
+                p1,
+                p2,
+              }));
+              addRoundMatches(wave1ByRound, rIdx, ms);
+            });
+          }
+        }
+
+        // 2. 1-Eyed Jack Pairs (100% random pairs; odd player placed in R1 reserve)
+        const ejPPlayers = [...signUpsList.filter((u) => u.games?.ejPairs).map((u) => u.name)].sort(() => Math.random() - 0.5);
+        if (ejPPlayers.length >= 4) {
+          const pairCodes = [];
+          let pairIdx = 1;
+          for (let i = 0; i + 1 < ejPPlayers.length; i += 2) {
+            const code = `P${pairIdx}`;
+            nextParticipants[code] = `${ejPPlayers[i]} & ${ejPPlayers[i + 1]}`;
+            pairCodes.push(code);
+            pairIdx++;
+          }
+          if (ejPPlayers.length % 2 === 1) {
+            nextParticipants.R1 = `${ejPPlayers[ejPPlayers.length - 1]} — Reserve`;
+          }
+          nextGroups.push({ id: "1ej_p", title: "1-Eyed Jack Pairs", codes: pairCodes });
+          generateRoundRobinPairs(pairCodes).forEach((rnd, rIdx) => {
+            const ms = rnd.pairs.map(([p1, p2], mIdx) => ({
+              id: `gen-1ejp-r${rIdx + 1}-${mIdx + 1}`,
+              league: "1ej_p",
+              p1,
+              p2,
+            }));
+            addRoundMatches(wave2ByRound, rIdx, ms);
+          });
+        }
+
+        // 3. Cribbage Singles
+        const cribSPlayers = signUpsList.filter((u) => u.games?.cribSingles).map((u) => u.name);
+        if (cribSPlayers.length >= 2) {
+          const splitCrib = cribSPlayers.length >= 8;
+          const cA = splitCrib ? cribSPlayers.slice(0, Math.ceil(cribSPlayers.length / 2)) : cribSPlayers;
+          const cB = splitCrib ? cribSPlayers.slice(Math.ceil(cribSPlayers.length / 2)) : [];
+
+          const codesCA = cA.map((name, idx) => {
+            const code = `CSA${idx + 1}`;
+            nextParticipants[code] = name;
+            return code;
+          });
+          nextGroups.push({ id: "cr_sa", title: "Cribbage Singles — Group A", codes: codesCA });
+          generateRoundRobinPairs(codesCA).forEach((rnd, rIdx) => {
+            const ms = rnd.pairs.map(([p1, p2], mIdx) => ({
+              id: `gen-crsa-r${rIdx + 1}-${mIdx + 1}`,
+              league: "cr_sa",
+              p1,
+              p2,
+            }));
+            addRoundMatches(wave3ByRound, rIdx, ms);
+          });
+
+          if (cB.length >= 2) {
+            const codesCB = cB.map((name, idx) => {
+              const code = `CSB${idx + 1}`;
+              nextParticipants[code] = name;
+              return code;
+            });
+            nextGroups.push({ id: "cr_sb", title: "Cribbage Singles — Group B", codes: codesCB });
+            generateRoundRobinPairs(codesCB).forEach((rnd, rIdx) => {
+              const ms = rnd.pairs.map(([p1, p2], mIdx) => ({
+                id: `gen-crsb-r${rIdx + 1}-${mIdx + 1}`,
+                league: "cr_sb",
+                p1,
+                p2,
+              }));
+              addRoundMatches(wave3ByRound, rIdx, ms);
+            });
+          }
+        }
+
+        // 4. Cribbage Pairs (100% random pairs)
+        const cribPPlayers = [...signUpsList.filter((u) => u.games?.cribPairs).map((u) => u.name)].sort(() => Math.random() - 0.5);
+        if (cribPPlayers.length >= 4) {
+          const cpCodes = [];
+          let cpIdx = 1;
+          for (let i = 0; i + 1 < cribPPlayers.length; i += 2) {
+            const code = `CP${cpIdx}`;
+            nextParticipants[code] = `${cribPPlayers[i]} & ${cribPPlayers[i + 1]}`;
+            cpCodes.push(code);
+            cpIdx++;
+          }
+          nextGroups.push({ id: "cr_p", title: "Cribbage Pairs", codes: cpCodes });
+          generateRoundRobinPairs(cpCodes).forEach((rnd, rIdx) => {
+            const ms = rnd.pairs.map(([p1, p2], mIdx) => ({
+              id: `gen-crp-r${rIdx + 1}-${mIdx + 1}`,
+              league: "cr_p",
+              p1,
+              p2,
+            }));
+            addRoundMatches(wave3ByRound, rIdx, ms);
+          });
+        }
+
+        const totalRounds = Math.max(
+          parsedDates.length,
+          ...Object.keys(wave1ByRound).map((k) => Number(k) + 1),
+          ...Object.keys(wave2ByRound).map((k) => Number(k) + 1),
+          ...Object.keys(wave3ByRound).map((k) => Number(k) + 1)
+        );
+
+        const finalDates = [...parsedDates];
+        while (finalDates.length < totalRounds) {
+          const last = new Date(finalDates[finalDates.length - 1] + "T12:00:00");
+          last.setDate(last.getDate() + 7);
+          finalDates.push(last.toISOString().slice(0, 10));
+        }
+
+        const generatedNights = Array.from({ length: totalRounds }, (_, idx) => {
+          const waves = [];
+          if (wave1ByRound[idx]?.length) {
+            waves.push({ wave: `Wave 1 — 1-Eyed Jack Singles (Round ${idx + 1})`, boards: "Club Boards", matches: wave1ByRound[idx] });
+          }
+          if (wave2ByRound[idx]?.length) {
+            waves.push({ wave: `Wave 2 — 1-Eyed Jack Pairs (Round ${idx + 1})`, boards: "Club Boards", matches: wave2ByRound[idx] });
+          }
+          if (wave3ByRound[idx]?.length) {
+            waves.push({ wave: `Wave 3 — Cribbage Fixtures (Round ${idx + 1})`, boards: "Cribbage Boards", matches: wave3ByRound[idx] });
+          }
+          if (waves.length === 0) {
+            waves.push({ wave: "Catch-Up & Playoff Slot", boards: "Club Boards", matches: [] });
+          }
+          return { night: idx + 1, waves };
+        });
+
+        db.ref("winter_league_2026").update({
+          participants: nextParticipants,
+          standingsGroups: nextGroups.length ? nextGroups : DEFAULT_STANDINGS_GROUPS,
+          nights: generatedNights,
+          fridayDates: finalDates,
+          results: null,
+          withdrawn: null,
+          signUpsOpen: false,
+        });
+
+        alert("New season fixtures generated and public sign-ups are now locked!");
+      };
+
+      // Full Wipe for starting a brand new season next year
+      const startNewSeasonFullWipe = () => {
+        if (!isOrganiser) return;
+        const c1 = window.confirm(
+          "🚨 START NEW SEASON (FULL WIPE)?\n\nThis will wipe ALL scores, fixtures, standings, and sign-ups so you can open registration for next winter.\n\n(Your Organiser PIN stays unchanged.)\n\nContinue?"
+        );
+        if (!c1) return;
+        const c2 = window.confirm("Final warning: wipe everything and open a blank season?");
+        if (!c2) return;
+
+        db.ref("winter_league_2026").set({
+          participants: {},
+          standingsGroups: [],
+          nights: [],
+          fridayDates: BASE_FRIDAY_DATES,
+          organiserPin,
+          signUpsOpen: true,
+          signUps: null,
+          results: null,
+          withdrawn: null,
+        });
+        alert("Full wipe complete! Public Sign-Up is now open for the new season.");
+      };
+
+      // Export printable PDF with favicon.png and Winners / Runners-Up highlighted
+      const exportStandingsPdf = () => {
+        const printWin = window.open("", "_blank", "width=900,height=700");
+        if (!printWin) {
+          alert("Please allow pop-ups to open the printable PDF standings sheet.");
+          return;
+        }
+
+        const groupsHtml = standingsGroups
+          .map((grp) => {
+            const rows = standingsByGroup[grp.id] || [];
+            const trHtml = rows
+              .map((r, idx) => {
+                const gd = r.gf - r.ga;
+                const medal = idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : "";
+                const rowStyle =
+                  idx === 0
+                    ? "background:#fef9c3;font-weight:700;"
+                    : idx === 1
+                    ? "background:#f1f5f9;font-weight:600;"
+                    : "";
+                return `
+                  <tr style="${rowStyle}">
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${idx + 1}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${medal}${r.name}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${r.p}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${r.w20}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${r.w21}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${r.l12}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${r.l02}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;">${gd > 0 ? `+${gd}` : gd}</td>
+                    <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:center;font-weight:800;">${r.pts}</td>
+                  </tr>
+                `;
+              })
+              .join("");
+
+            return `
+              <div style="margin-bottom:20px;break-inside:avoid;">
+                <h3 style="margin:0 0 6px 0;padding:6px 10px;background:#064e3b;color:#ffffff;font-size:13px;border-radius:4px;">${grp.title}</h3>
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:#f8fafc;color:#475569;text-align:left;">
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;">#</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;">Player / Pair</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">P</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">2-0</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">2-1</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">1-2</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">0-2</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">GD</th>
+                      <th style="padding:6px 8px;border-bottom:2px solid #cbd5e1;text-align:center;">Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody>${trHtml}</tbody>
+                </table>
+              </div>
+            `;
+          })
+          .join("");
+
+        const champsHtml = championsSummary
+          .map(
+            (c) => `
+              <div style="border:1px solid #cbd5e1;border-radius:6px;padding:10px;background:#fffbeb;">
+                <div style="font-size:12px;font-weight:700;color:#064e3b;margin-bottom:4px;">${c.title}</div>
+                <div style="font-size:12px;margin-bottom:2px;">🥇 <strong>Winner:</strong> ${c.winner}</div>
+                <div style="font-size:12px;">🥈 <strong>Runner-Up:</strong> ${c.runnerUp}</div>
+              </div>
+            `
+          )
+          .join("");
+
+        printWin.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>SOBG Winter Games Leagues — Standings & Honours</title>
+            <style>
+              body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; margin: 24px; }
+              @media print { .no-print-btn { display: none; } }
+            </style>
+          </head>
+          <body>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #064e3b;padding-bottom:12px;margin-bottom:16px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="favicon.png" alt="SOBG Crest" style="width:48px;height:48px;object-fit:contain;" />
+                <div>
+                  <h1 style="margin:0;font-size:20px;color:#064e3b;">SOBG Winter Games Leagues</h1>
+                  <div style="font-size:12px;color:#475569;">Southampton Old Bowling Green • Standings & Roll of Honour</div>
+                </div>
+              </div>
+              <button class="no-print-btn" onclick="window.print()" style="background:#064e3b;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:600;cursor:pointer;">Print / Save PDF</button>
+            </div>
+
+            <h2 style="font-size:14px;margin:0 0 8px 0;color:#0f172a;">🏆 Champions & Runners-Up</h2>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px;">
+              ${champsHtml}
+            </div>
+
+            ${groupsHtml}
+          </body>
+          </html>
+        `);
+        printWin.document.close();
+      };
 
       const handlePinSubmit = (e) => {
         e.preventDefault();
@@ -655,19 +1223,27 @@
       };
 
       const totalRecordedMatches = Object.keys(results).length;
+      const hasActiveFixtures = nights.length > 0 && standingsGroups.length > 0;
 
       return (
         <div className="min-h-screen pb-16">
           {/* Header */}
-          <header className="bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+          <header className="bg-emerald-900 text-white shadow-md sticky top-0 z-30 no-print">
             <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h1 className="text-lg sm:text-xl font-bold tracking-tight">🏆 Bowls Club Winter Leagues</h1>
-                <p className="text-xs text-emerald-200 flex items-center gap-2">
-                  <span>1-Eyed Jack & Cribbage • Fridays</span>
-                  <span className={`inline-block w-2 h-2 rounded-full ${dbConnected ? "bg-emerald-400" : "bg-amber-400"}`}></span>
-                  <span>{dbConnected ? "Live Sync" : "Connecting..."}</span>
-                </p>
+              <div className="flex items-center gap-3">
+                <img
+                  src="favicon.png"
+                  alt="SOBG Emblem"
+                  className="w-10 h-10 object-contain shrink-0"
+                />
+                <div>
+                  <h1 className="text-lg sm:text-xl font-bold tracking-tight">🏆 SOBG Winter Games Leagues</h1>
+                  <p className="text-xs text-emerald-200 flex items-center gap-2">
+                    <span>Southampton Old Bowling Green • Fridays</span>
+                    <span className={`inline-block w-2 h-2 rounded-full ${dbConnected ? "bg-emerald-400" : "bg-amber-400"}`}></span>
+                    <span>{dbConnected ? "Live Sync" : "Connecting..."}</span>
+                  </p>
+                </div>
               </div>
 
               <div className="flex items-center gap-2">
@@ -690,11 +1266,12 @@
             </div>
 
             {/* Navigation Tabs */}
-            <div className="max-w-5xl mx-auto px-4 flex gap-1 border-t border-emerald-800">
+            <div className="max-w-5xl mx-auto px-4 flex flex-wrap gap-1 border-t border-emerald-800">
               {[
                 { id: "schedule", label: "📅 Friday Waves & Scores" },
-                { id: "standings", label: "📊 Standings & Stats" },
+                { id: "standings", label: "📊 Standings & PDF" },
                 { id: "players", label: "👥 Players, Draw & Admin" },
+                ...(signUpsOpen || isOrganiser ? [{ id: "signup", label: signUpsOpen ? "✍️ Season Sign-Up" : "📝 Sign-Up (Closed)" }] : []),
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -712,162 +1289,238 @@
           </header>
 
           <main className="max-w-5xl mx-auto px-4 pt-5">
-            {/* TAB 1: SCHEDULE & SCORE ENTRY */}
+            {/* TAB 1: COLLAPSIBLE FRIDAY SCHEDULE & SCORES */}
             {activeTab === "schedule" && (
               <div>
-                <div className="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 mb-5 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
-                      Quick Player Fixture Filter
-                    </label>
-                    <p className="text-xs text-slate-500">
-                      Tap any unplayed match to enter a score. Submitted scores lock automatically.
+                {!hasActiveFixtures ? (
+                  <div className="bg-white p-8 rounded-xl border border-slate-200 text-center space-y-2">
+                    <div className="text-lg font-bold text-slate-800">No Active Fixtures Generated Yet</div>
+                    <p className="text-sm text-slate-500">
+                      {signUpsOpen
+                        ? "Season registration is currently open. Once entries close, the Organiser can generate fixtures."
+                        : "Head to Players, Draw & Admin to manage the season."}
                     </p>
                   </div>
-                  <select
-                    value={playerFilter}
-                    onChange={(e) => setPlayerFilter(e.target.value)}
-                    className="border border-slate-300 rounded-lg px-3 py-2 text-sm font-medium bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
-                  >
-                    <option value="ALL">All Club Members (Full Schedule)</option>
-                    {individualNames.map((name) => (
-                      <option key={name} value={name}>{name}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg px-3.5 py-2 mb-4 flex items-center justify-between">
-                  <span>🎄 <strong>Holiday Closure:</strong> No league games on Fri 25 Dec 2026 or Fri 1 Jan 2027.</span>
-                  <span>Best of 3 Games per Match</span>
-                </div>
-
-                <div className="space-y-6">
-                  {NIGHTS_TEMPLATE.map((nightObj, nightIdx) => {
-                    const filteredWaves = nightObj.waves
-                      .map((w) => ({
-                        ...w,
-                        matches: w.matches.filter((m) => matchIncludesPlayer(m, playerFilter)),
-                      }))
-                      .filter((w) => w.matches.length > 0);
-
-                    if (filteredWaves.length === 0) return null;
-
-                    return (
-                      <section key={nightObj.night} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div className="bg-slate-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                          <div>
-                            <span className="font-bold text-sm sm:text-base">Night {nightObj.night}</span>
-                            <span className="mx-2 text-slate-400">•</span>
-                            <span className="text-amber-300 font-semibold text-sm">{formatDateNice(fridayDates[nightIdx])}</span>
-                          </div>
-                          {isOrganiser && (
-                            <div className="flex items-center gap-1.5 text-xs">
-                              <span className="text-slate-300 hidden sm:inline">Bingo/Social Shift:</span>
-                              <button
-                                onClick={() => shiftDatesFromNight(nightIdx, 7)}
-                                className="bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-amber-200"
-                                title="Push this night and all following nights back by 1 week"
-                              >
-                                +1 Wk
-                              </button>
-                              <button
-                                onClick={() => shiftDatesFromNight(nightIdx, -7)}
-                                className="bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-200"
-                                title="Pull this night and following nights forward by 1 week"
-                              >
-                                -1 Wk
-                              </button>
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="divide-y divide-slate-200">
-                          {filteredWaves.map((w, wIdx) => (
-                            <div key={wIdx} className="p-4">
-                              <div className="flex flex-wrap items-center justify-between gap-1 mb-3">
-                                <h3 className="font-bold text-slate-800 text-sm">{w.wave}</h3>
-                                <span className="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">{w.boards}</span>
-                              </div>
-
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                                {w.matches.map((m) => {
-                                  const res = results[m.id];
-                                  const meta = LEAGUE_META[m.league] || { label: m.league, badge: "bg-slate-100 text-slate-700" };
-                                  const canEdit = !res || isOrganiser;
-
-                                  return (
-                                    <button
-                                      key={m.id}
-                                      onClick={() => {
-                                        if (canEdit) setSelectedMatch(m);
-                                        else alert("This score is locked. Ask Danny (Organiser PIN) if a correction is needed.");
-                                      }}
-                                      className={`text-left p-3 rounded-lg border transition flex items-center justify-between gap-2 ${
-                                        res
-                                          ? "bg-slate-50 border-slate-200"
-                                          : "bg-white border-emerald-200 hover:border-emerald-500 hover:shadow-sm"
-                                      }`}
-                                    >
-                                      <div className="min-w-0 flex-1">
-                                        <div className="flex items-center gap-1.5 mb-1">
-                                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badge}`}>
-                                            {meta.label}
-                                          </span>
-                                          {res?.isWalkover && (
-                                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">
-                                              W/O
-                                            </span>
-                                          )}
-                                        </div>
-                                        <div className="text-sm font-semibold text-slate-900 truncate">
-                                          <span className="text-xs font-mono text-slate-400 mr-1">[{m.p1}]</span>
-                                          {resolveName(m.p1)}
-                                        </div>
-                                        <div className="text-sm font-semibold text-slate-900 truncate">
-                                          <span className="text-xs font-mono text-slate-400 mr-1">[{m.p2}]</span>
-                                          {resolveName(m.p2)}
-                                        </div>
-                                      </div>
-
-                                      <div className="shrink-0 text-right">
-                                        {res ? (
-                                          <div>
-                                            <span className="inline-block bg-emerald-800 text-white font-bold text-sm px-2.5 py-1 rounded-md">
-                                              {res.s1} – {res.s2}
-                                            </span>
-                                            <div className="text-[10px] text-slate-400 mt-0.5">
-                                              {isOrganiser ? "Tap to edit" : "🔒 Locked"}
-                                            </div>
-                                          </div>
-                                        ) : (
-                                          <span className="inline-block bg-emerald-50 text-emerald-700 border border-emerald-300 font-semibold text-xs px-2.5 py-1.5 rounded-md">
-                                            Enter Score
-                                          </span>
-                                        )}
-                                      </div>
-                                    </button>
-                                  );
-                                })}
-                              </div>
-                            </div>
+                ) : (
+                  <>
+                    <div className="bg-white p-3.5 rounded-xl shadow-sm border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                          Quick Player Fixture Filter
+                        </label>
+                        <p className="text-xs text-slate-500">
+                          Tap any unplayed match to enter a score. Submitted scores lock automatically.
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          onClick={() => setAllNightsExpanded(true)}
+                          className="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg"
+                        >
+                          Expand All
+                        </button>
+                        <button
+                          onClick={() => setAllNightsExpanded(false)}
+                          className="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-1.5 rounded-lg"
+                        >
+                          Collapse All
+                        </button>
+                        <select
+                          value={playerFilter}
+                          onChange={(e) => setPlayerFilter(e.target.value)}
+                          className="border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-medium bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                        >
+                          <option value="ALL">All Club Members (Full Schedule)</option>
+                          {individualNames.map((name) => (
+                            <option key={name} value={name}>{name}</option>
                           ))}
-                        </div>
-                      </section>
-                    );
-                  })}
-                </div>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg px-3.5 py-2 mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <span>🎄 <strong>Holiday Closure:</strong> No league games on Fri 25 Dec 2026 or Fri 1 Jan 2027.</span>
+                      <span>Best of 3 Games per Match</span>
+                    </div>
+
+                    <div className="space-y-4">
+                      {nights.map((nightObj, nightIdx) => {
+                        const filteredWaves = nightObj.waves
+                          .map((w) => ({
+                            ...w,
+                            matches: w.matches.filter((m) => matchIncludesPlayer(m, playerFilter)),
+                          }))
+                          .filter((w) => w.matches.length > 0 || playerFilter === "ALL");
+
+                        if (filteredWaves.length === 0) return null;
+
+                        const isOpen = playerFilter !== "ALL" ? true : !!expandedNights[nightIdx];
+                        const totalNightMatches = filteredWaves.reduce((acc, w) => acc + w.matches.length, 0);
+                        const playedNightMatches = filteredWaves.reduce(
+                          (acc, w) => acc + w.matches.filter((m) => !!results[m.id]).length,
+                          0
+                        );
+
+                        return (
+                          <section key={nightObj.night} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                            <div className="bg-slate-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                              <button
+                                onClick={() => toggleNightCollapse(nightIdx)}
+                                className="flex items-center gap-2.5 text-left flex-1 min-w-0"
+                              >
+                                <span className="text-amber-300 font-mono text-xs">{isOpen ? "▼" : "▶"}</span>
+                                <span className="font-bold text-sm sm:text-base">Night {nightObj.night}</span>
+                                <span className="text-slate-400">•</span>
+                                <span className="text-amber-300 font-semibold text-sm truncate">
+                                  {formatDateNice(fridayDates[nightIdx])}
+                                </span>
+                                <span className="text-xs bg-slate-700 text-slate-200 px-2 py-0.5 rounded-full ml-1">
+                                  {playedNightMatches}/{totalNightMatches} played
+                                </span>
+                              </button>
+
+                              {isOrganiser && (
+                                <div className="flex items-center gap-1.5 text-xs">
+                                  <span className="text-slate-300 hidden sm:inline">Social/Bingo Shift:</span>
+                                  <button
+                                    onClick={() => shiftDatesFromNight(nightIdx, 7)}
+                                    className="bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-amber-200"
+                                    title="Push this night and all following nights back by 1 week"
+                                  >
+                                    +1 Wk
+                                  </button>
+                                  <button
+                                    onClick={() => shiftDatesFromNight(nightIdx, -7)}
+                                    className="bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-200"
+                                    title="Pull this night and following nights forward by 1 week"
+                                  >
+                                    -1 Wk
+                                  </button>
+                                </div>
+                              )}
+                            </div>
+
+                            {isOpen && (
+                              <div className="divide-y divide-slate-200">
+                                {filteredWaves.map((w, wIdx) => (
+                                  <div key={wIdx} className="p-4">
+                                    <div className="flex flex-wrap items-center justify-between gap-1 mb-3">
+                                      <h3 className="font-bold text-slate-800 text-sm">{w.wave}</h3>
+                                      <span className="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">{w.boards}</span>
+                                    </div>
+
+                                    {w.matches.length === 0 ? (
+                                      <p className="text-xs text-slate-400 italic">No fixtures scheduled in this slot.</p>
+                                    ) : (
+                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        {w.matches.map((m) => {
+                                          const res = results[m.id];
+                                          const meta = LEAGUE_META[m.league] || { label: m.league, badge: "bg-slate-100 text-slate-700" };
+                                          const { name1, name2 } = getMatchDisplayNames(m);
+                                          const canEdit = !res || isOrganiser;
+
+                                          return (
+                                            <button
+                                              key={m.id}
+                                              onClick={() => {
+                                                if (canEdit) setSelectedMatch({ ...m, displayP1: name1, displayP2: name2 });
+                                                else alert("This score is locked. Ask Danny (Organiser PIN) if a correction is needed.");
+                                              }}
+                                              className={`text-left p-3 rounded-lg border transition flex items-center justify-between gap-2 ${
+                                                res
+                                                  ? "bg-slate-50 border-slate-200"
+                                                  : "bg-white border-emerald-200 hover:border-emerald-500 hover:shadow-sm"
+                                              }`}
+                                            >
+                                              <div className="min-w-0 flex-1">
+                                                <div className="flex items-center gap-1.5 mb-1">
+                                                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${meta.badge}`}>
+                                                    {meta.label}
+                                                  </span>
+                                                  {res?.isWalkover && (
+                                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-100 text-rose-700">
+                                                      W/O
+                                                    </span>
+                                                  )}
+                                                </div>
+                                                <div className="text-sm font-semibold text-slate-900 truncate">
+                                                  {!m.isKO && <span className="text-xs font-mono text-slate-400 mr-1">[{m.p1}]</span>}
+                                                  {name1}
+                                                </div>
+                                                <div className="text-sm font-semibold text-slate-900 truncate">
+                                                  {!m.isKO && <span className="text-xs font-mono text-slate-400 mr-1">[{m.p2}]</span>}
+                                                  {name2}
+                                                </div>
+                                              </div>
+
+                                              <div className="shrink-0 text-right">
+                                                {res ? (
+                                                  <div>
+                                                    <span className="inline-block bg-emerald-800 text-white font-bold text-sm px-2.5 py-1 rounded-md">
+                                                      {res.s1} – {res.s2}
+                                                    </span>
+                                                    <div className="text-[10px] text-slate-400 mt-0.5">
+                                                      {isOrganiser ? "Tap to edit" : "🔒 Locked"}
+                                                    </div>
+                                                  </div>
+                                                ) : (
+                                                  <span className="inline-block bg-emerald-50 text-emerald-700 border border-emerald-300 font-semibold text-xs px-2.5 py-1.5 rounded-md">
+                                                    Enter Score
+                                                  </span>
+                                                )}
+                                              </div>
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </section>
+                        );
+                      })}
+                    </div>
+                  </>
+                )}
               </div>
             )}
 
-            {/* TAB 2: STANDINGS & STATS */}
+            {/* TAB 2: STANDINGS & PDF EXPORT */}
             {activeTab === "standings" && (
               <div className="space-y-6">
-                <div className="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-wrap gap-4 justify-between">
-                  <span><strong>Points System:</strong> Win 2–0 = <strong>3 pts</strong> • Win 2–1 = <strong>2 pts</strong> • Loss 1–2 = <strong>1 pt</strong> • Loss 0–2 = <strong>0 pts</strong></span>
-                  <span><strong>Tie-Breaker:</strong> Points → Game Difference (GD) → Matches Won</span>
+                <div className="bg-white p-3.5 rounded-xl border border-slate-200 text-xs text-slate-600 flex flex-wrap gap-3 items-center justify-between">
+                  <div>
+                    <strong>Points:</strong> Win 2–0 = <strong>3 pts</strong> • Win 2–1 = <strong>2 pts</strong> • Loss 1–2 = <strong>1 pt</strong> • Loss 0–2 = <strong>0 pts</strong>
+                  </div>
+                  <button
+                    onClick={exportStandingsPdf}
+                    className="bg-emerald-800 hover:bg-emerald-700 text-white font-semibold text-xs px-3.5 py-2 rounded-lg shadow-sm"
+                  >
+                    📄 Export Standings & Champions (PDF)
+                  </button>
                 </div>
 
-                {STANDINGS_GROUPS.map((grp) => {
+                {/* Winners & Runners-Up Highlight Strip */}
+                <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
+                  <h2 className="text-sm font-bold text-amber-950 mb-3">🏆 Champions & Runners-Up Summary</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {championsSummary.map((c) => (
+                      <div key={c.title} className="bg-white rounded-lg p-3 border border-amber-200/80 shadow-2xs">
+                        <div className="text-xs font-bold text-emerald-900 mb-1">{c.title}</div>
+                        <div className="text-xs sm:text-sm font-semibold text-slate-900">
+                          🥇 Winner: <span className="text-emerald-800">{c.winner}</span>
+                        </div>
+                        <div className="text-xs sm:text-sm text-slate-700">
+                          🥈 Runner-Up: <span>{c.runnerUp}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {standingsGroups.map((grp) => {
                   const rows = standingsByGroup[grp.id] || [];
                   return (
                     <div key={grp.id} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -893,9 +1546,17 @@
                             {rows.map((r, idx) => {
                               const gd = r.gf - r.ga;
                               const isOut = !!withdrawn[r.code];
+                              const rowHighlight =
+                                idx === 0
+                                  ? "bg-amber-50/90 font-semibold"
+                                  : idx === 1
+                                  ? "bg-emerald-50/50"
+                                  : "";
                               return (
-                                <tr key={r.code} className={idx < 2 ? "bg-emerald-50/40" : ""}>
-                                  <td className="py-2 px-3 font-bold text-slate-500">{idx + 1}</td>
+                                <tr key={r.code} className={rowHighlight}>
+                                  <td className="py-2 px-3 font-bold text-slate-600">
+                                    {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx + 1}
+                                  </td>
                                   <td className="py-2 px-3 font-semibold text-slate-900">
                                     <span className="font-mono text-xs text-slate-400 mr-1.5">[{r.code}]</span>
                                     <span className={isOut ? "line-through text-slate-400" : ""}>{r.name}</span>
@@ -930,7 +1591,7 @@
                 {!isOrganiser && (
                   <div className="bg-amber-50 border border-amber-200 p-4 rounded-xl flex items-center justify-between gap-3">
                     <p className="text-xs sm:text-sm text-amber-900">
-                      <strong>View-Only Mode:</strong> Enter the Organiser PIN to run the random pairs draw, edit names, or reset all scores.
+                      <strong>View-Only Mode:</strong> Unlock with your Organiser PIN to edit names, drop/reinstate players, shuffle pairs, reset scores, or manage new seasons.
                     </p>
                     <button
                       onClick={() => setShowPinModal(true)}
@@ -942,20 +1603,20 @@
                 )}
 
                 {isOrganiser && (
-                  <div className="bg-white p-4 rounded-xl shadow-sm border border-emerald-200 space-y-4">
+                  <div className="bg-white p-4 rounded-xl shadow-sm border border-emerald-200 space-y-5">
                     <h2 className="font-bold text-slate-900 text-base">🛠️ Organiser Controls</h2>
                     <div className="flex flex-wrap gap-2.5">
                       <button
                         onClick={randomize1EJPairs}
                         className="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg"
                       >
-                        🎲 Randomize 1-Eyed Jack Pairs (P2–P6 + R1)
+                        🎲 Shuffle 1-Eyed Jack Pairs (P2–P6; keeps P1 & R1)
                       </button>
                       <button
                         onClick={randomizeCribPairs}
                         className="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg"
                       >
-                        🎲 Randomize Cribbage Pairs (CP1–CP4)
+                        🎲 Shuffle Cribbage Pairs (CP1–CP4)
                       </button>
                     </div>
 
@@ -983,116 +1644,285 @@
                       </button>
                     </div>
 
-                    {/* BIG RED BUTTON: RESET ALL SCORES */}
-                    <div className="pt-3 border-t border-rose-100 bg-rose-50/60 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                    {/* New Season Generator & Private Sign-Up Manager */}
+                    <div className="pt-4 border-t border-slate-200 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <h3 className="text-sm font-bold text-slate-900">📋 Private Sign-Ups & New Season Generator</h3>
+                          <p className="text-xs text-slate-500">
+                            Public sign-ups are hidden from other members; only you see the {signUpsList.length} entry/entries below.
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => db.ref("winter_league_2026/signUpsOpen").set(!signUpsOpen)}
+                          className={`text-xs font-semibold px-3 py-1.5 rounded-lg ${
+                            signUpsOpen ? "bg-amber-100 text-amber-900" : "bg-slate-100 text-slate-700"
+                          }`}
+                        >
+                          {signUpsOpen ? "Public Sign-Ups: OPEN (Click to Close)" : "Public Sign-Ups: CLOSED (Click to Open)"}
+                        </button>
+                      </div>
+
+                      <form onSubmit={handleManualAddEntrant} className="flex flex-wrap items-center gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                        <input
+                          type="text"
+                          placeholder="Add member manually..."
+                          value={manualName}
+                          onChange={(e) => setManualName(e.target.value)}
+                          className="border border-slate-300 rounded px-2.5 py-1 text-xs bg-white flex-1 min-w-40"
+                        />
+                        {[
+                          ["ejSingles", "1EJ S"],
+                          ["ejPairs", "1EJ P"],
+                          ["cribSingles", "Crib S"],
+                          ["cribPairs", "Crib P"],
+                        ].map(([key, label]) => (
+                          <label key={key} className="text-xs flex items-center gap-1 text-slate-700">
+                            <input
+                              type="checkbox"
+                              checked={!!manualGames[key]}
+                              onChange={(e) => setManualGames((prev) => ({ ...prev, [key]: e.target.checked }))}
+                            />
+                            {label}
+                          </label>
+                        ))}
+                        <button type="submit" className="bg-emerald-700 text-white text-xs font-semibold px-3 py-1 rounded">
+                          + Add
+                        </button>
+                      </form>
+
+                      {signUpsList.length > 0 && (
+                        <div className="bg-slate-50 rounded-lg border border-slate-200 divide-y divide-slate-100 max-h-48 overflow-y-auto">
+                          {signUpsList.map((entry) => (
+                            <div key={entry.id} className="px-3 py-1.5 flex items-center justify-between text-xs">
+                              <div>
+                                <span className="font-semibold text-slate-900">{entry.name}</span>
+                                <span className="ml-2 text-slate-500">
+                                  {[
+                                    entry.games?.ejSingles && "1EJ Singles",
+                                    entry.games?.ejPairs && "1EJ Pairs",
+                                    entry.games?.cribSingles && "Crib Singles",
+                                    entry.games?.cribPairs && "Crib Pairs",
+                                  ]
+                                    .filter(Boolean)
+                                    .join(", ")}
+                                </span>
+                              </div>
+                              <button
+                                onClick={() => db.ref(`winter_league_2026/signUps/${entry.id}`).remove()}
+                                className="text-rose-600 hover:underline"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
                       <div>
-                        <div className="text-xs font-bold text-rose-900 uppercase tracking-wide">Danger Zone — Season Reset</div>
+                        <label className="block text-xs font-semibold text-slate-600 mb-1">
+                          Season Dates (comma-separated YYYY-MM-DD):
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          <input
+                            type="text"
+                            value={genDatesText}
+                            onChange={(e) => setGenDatesText(e.target.value)}
+                            className="border border-slate-300 rounded px-2.5 py-1.5 text-xs flex-1 min-w-60"
+                          />
+                          <button
+                            onClick={generateSeasonFromSignUps}
+                            className="bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg"
+                          >
+                            ⚡ Generate Schedule & Lock Sign-Ups
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Danger Zone: Reset Scores & Full Season Wipe */}
+                    <div className="pt-3 border-t border-rose-100 bg-rose-50/70 p-3.5 rounded-xl flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <div className="text-xs font-bold text-rose-900 uppercase tracking-wide">Danger Zone</div>
                         <p className="text-xs text-rose-700">
-                          Wipes all {totalRecordedMatches} recorded score(s) and resets standings to 0. Keeps your player/pair names.
+                          Reset all {totalRecordedMatches} recorded score(s), or run a full wipe for a brand new winter season.
                         </p>
                       </div>
-                      <button
-                        onClick={resetAllSeasonScores}
-                        className="bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow-sm"
-                      >
-                        🚨 Reset All Scores
-                      </button>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          onClick={resetAllSeasonScores}
+                          className="bg-red-600 hover:bg-red-700 text-white font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm"
+                        >
+                          🚨 Reset All Scores
+                        </button>
+                        <button
+                          onClick={startNewSeasonFullWipe}
+                          className="bg-rose-950 hover:bg-rose-900 text-white font-semibold text-xs px-3.5 py-2 rounded-lg shadow-sm"
+                        >
+                          🧨 Start New Season (Full Wipe)
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
 
-                {/* Code Directory & Withdrawal Controls */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {[
-                    { title: "1-Eyed Jack Singles — Group A", codes: ["A1","A2","A3","A4","A5","A6","A7"] },
-                    { title: "1-Eyed Jack Singles — Group B", codes: ["B1","B2","B3","B4","B5","B6"] },
-                    { title: "1-Eyed Jack Pairs & Reserve", codes: ["P1","P2","P3","P4","P5","P6","R1"] },
-                    { title: "Cribbage Singles (Grp A & B)", codes: ["CSA1","CSA2","CSA3","CSA4","CSA5","CSB1","CSB2","CSB3","CSB4"] },
-                    { title: "Cribbage Pairs", codes: ["CP1","CP2","CP3","CP4"] },
-                  ].map((sec) => (
-                    <div key={sec.title} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                      <div className="bg-slate-100 px-3.5 py-2 font-bold text-xs text-slate-700 border-b border-slate-200">
-                        {sec.title}
-                      </div>
-                      <div className="divide-y divide-slate-100">
-                        {sec.codes.map((code) => {
-                          const isOut = !!withdrawn[code];
-                          return (
-                            <div key={code} className="px-3.5 py-2 flex items-center justify-between gap-2 text-sm">
-                              {editingCode === code ? (
-                                <div className="flex-1 flex gap-1.5">
-                                  <input
-                                    type="text"
-                                    value={editingName}
-                                    onChange={(e) => setEditingName(e.target.value)}
-                                    className="border border-emerald-500 rounded px-2 py-1 text-xs flex-1"
-                                  />
-                                  <button
-                                    onClick={() => {
-                                      db.ref(`winter_league_2026/participants/${code}`).set(editingName.trim() || code);
-                                      setEditingCode(null);
-                                    }}
-                                    className="bg-emerald-700 text-white text-xs px-2.5 py-1 rounded"
-                                  >
-                                    Save
-                                  </button>
-                                </div>
-                              ) : (
-                                <>
-                                  <div className="min-w-0">
-                                    <span className="font-mono text-xs font-bold text-emerald-800 mr-2">{code}</span>
-                                    <span className={isOut ? "line-through text-slate-400" : "text-slate-800"}>
-                                      {resolveName(code)}
-                                    </span>
+                {/* Participant Directory & Drop-Out / Reinstate */}
+                {standingsGroups.length > 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {[
+                      ...standingsGroups,
+                      ...(participants.R1 ? [{ id: "reserves", title: "Reserve Slot", codes: ["R1"] }] : []),
+                    ].map((sec) => (
+                      <div key={sec.title} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div className="bg-slate-100 px-3.5 py-2 font-bold text-xs text-slate-700 border-b border-slate-200">
+                          {sec.title}
+                        </div>
+                        <div className="divide-y divide-slate-100">
+                          {sec.codes.map((code) => {
+                            const isOut = !!withdrawn[code];
+                            return (
+                              <div key={code} className="px-3.5 py-2 flex items-center justify-between gap-2 text-sm">
+                                {editingCode === code ? (
+                                  <div className="flex-1 flex gap-1.5">
+                                    <input
+                                      type="text"
+                                      value={editingName}
+                                      onChange={(e) => setEditingName(e.target.value)}
+                                      className="border border-emerald-500 rounded px-2 py-1 text-xs flex-1"
+                                    />
+                                    <button
+                                      onClick={() => {
+                                        db.ref(`winter_league_2026/participants/${code}`).set(editingName.trim() || code);
+                                        setEditingCode(null);
+                                      }}
+                                      className="bg-emerald-700 text-white text-xs px-2.5 py-1 rounded"
+                                    >
+                                      Save
+                                    </button>
                                   </div>
-                                  {isOrganiser && (
-                                    <div className="flex items-center gap-1 shrink-0">
-                                      <button
-                                        onClick={() => {
-                                          setEditingCode(code);
-                                          setEditingName(resolveName(code));
-                                        }}
-                                        className="text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded text-slate-700"
-                                      >
-                                        Edit
-                                      </button>
-                                      {code !== "R1" && (
-                                        <button
-                                          onClick={() => toggleWithdrawn(code)}
-                                          className={`text-xs px-2 py-1 rounded ${
-                                            isOut ? "bg-emerald-100 text-emerald-800" : "bg-rose-50 text-rose-700 hover:bg-rose-100"
-                                          }`}
-                                          title="Marks withdrawn & awards 2-0 walkovers for remaining unplayed matches"
-                                        >
-                                          {isOut ? "Reinstate" : "Drop Out"}
-                                        </button>
-                                      )}
+                                ) : (
+                                  <>
+                                    <div className="min-w-0">
+                                      <span className="font-mono text-xs font-bold text-emerald-800 mr-2">{code}</span>
+                                      <span className={isOut ? "line-through text-slate-400" : "text-slate-800"}>
+                                        {participants[code] || code}
+                                      </span>
                                     </div>
-                                  )}
-                                </>
-                              )}
-                            </div>
-                          );
-                        })}
+                                    {isOrganiser && (
+                                      <div className="flex items-center gap-1 shrink-0">
+                                        <button
+                                          onClick={() => {
+                                            setEditingCode(code);
+                                            setEditingName(participants[code] || code);
+                                          }}
+                                          className="text-xs bg-slate-100 hover:bg-slate-200 px-2 py-1 rounded text-slate-700"
+                                        >
+                                          Edit
+                                        </button>
+                                        {code !== "R1" && (
+                                          <button
+                                            onClick={() => toggleWithdrawn(code)}
+                                            className={`text-xs px-2 py-1 rounded ${
+                                              isOut ? "bg-emerald-100 text-emerald-800" : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+                                            }`}
+                                            title="Drop Out awards 2-0 W/O on unplayed matches; Reinstate keeps past walkovers and clears today/future walkovers"
+                                          >
+                                            {isOut ? "Reinstate" : "Drop Out"}
+                                          </button>
+                                        )}
+                                      </div>
+                                    )}
+                                  </>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
                       </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TAB 4: PUBLIC SIGN-UP FORM (ONLY SHOWN WHEN OPEN OR IN ORGANISER MODE) */}
+            {activeTab === "signup" && (
+              <div className="max-w-lg mx-auto bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 className="text-lg font-bold text-emerald-950 mb-1">SOBG Winter Games — Player Sign-Up</h2>
+                <p className="text-xs text-slate-500 mb-4">
+                  Enter your name and tick the games you wish to play. Pairs are drawn randomly once registration closes.
+                </p>
+
+                {!signUpsOpen ? (
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700">
+                    Registration is currently <strong>closed</strong>.
+                  </div>
+                ) : (
+                  <form onSubmit={handleMemberSignUp} className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Your Name</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. Pat Taylor"
+                        value={regName}
+                        onChange={(e) => {
+                          setRegName(e.target.value);
+                          setRegSubmitted(false);
+                        }}
+                        className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"
+                      />
                     </div>
-                  ))}
-                </div>
+
+                    <div className="space-y-2">
+                      <div className="text-xs font-bold text-slate-700">Competitions</div>
+                      {[
+                        ["ejSingles", "1-Eyed Jack Singles"],
+                        ["ejPairs", "1-Eyed Jack Pairs (Random Draw)"],
+                        ["cribSingles", "Cribbage Singles"],
+                        ["cribPairs", "Cribbage Pairs (Random Draw)"],
+                      ].map(([key, label]) => (
+                        <label key={key} className="flex items-center gap-2.5 text-sm text-slate-800 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                          <input
+                            type="checkbox"
+                            checked={!!regGames[key]}
+                            onChange={(e) => setRegGames((prev) => ({ ...prev, [key]: e.target.checked }))}
+                            className="w-4 h-4 accent-emerald-700"
+                          />
+                          <span>{label}</span>
+                        </label>
+                      ))}
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm py-2.5 rounded-xl shadow-sm"
+                    >
+                      Submit Entry
+                    </button>
+
+                    {regSubmitted && (
+                      <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold p-3 rounded-lg">
+                        ✅ Thanks! Your entry has been recorded privately for the Organiser.
+                      </div>
+                    )}
+                  </form>
+                )}
               </div>
             )}
           </main>
 
           {/* SCORE ENTRY MODAL */}
           {selectedMatch && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
               <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl">
                 <h3 className="font-bold text-base text-slate-900 mb-1">Record Match Result</h3>
                 <p className="text-xs text-slate-500 mb-4">Best of 3 Games • Tap the final score below</p>
 
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4 text-sm">
-                  <div className="font-bold text-slate-900">1: {resolveName(selectedMatch.p1)}</div>
+                  <div className="font-bold text-slate-900">1: {selectedMatch.displayP1}</div>
                   <div className="text-xs text-slate-400 my-0.5">vs</div>
-                  <div className="font-bold text-slate-900">2: {resolveName(selectedMatch.p2)}</div>
+                  <div className="font-bold text-slate-900">2: {selectedMatch.displayP2}</div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 mb-4">
@@ -1101,28 +1931,28 @@
                     className="p-3 rounded-xl border-2 border-emerald-200 hover:border-emerald-600 bg-emerald-50/50 text-center"
                   >
                     <div className="font-extrabold text-lg text-emerald-900">2 – 0</div>
-                    <div className="text-[11px] text-emerald-700 truncate">{resolveName(selectedMatch.p1)} wins (3 pts)</div>
+                    <div className="text-[11px] text-emerald-700 truncate">{selectedMatch.displayP1} wins (3 pts)</div>
                   </button>
                   <button
                     onClick={() => saveMatchResult(selectedMatch.id, 2, 1)}
                     className="p-3 rounded-xl border-2 border-emerald-200 hover:border-emerald-600 bg-emerald-50/50 text-center"
                   >
                     <div className="font-extrabold text-lg text-emerald-900">2 – 1</div>
-                    <div className="text-[11px] text-emerald-700 truncate">{resolveName(selectedMatch.p1)} wins (2–1 pts)</div>
+                    <div className="text-[11px] text-emerald-700 truncate">{selectedMatch.displayP1} wins (2–1 pts)</div>
                   </button>
                   <button
                     onClick={() => saveMatchResult(selectedMatch.id, 1, 2)}
                     className="p-3 rounded-xl border-2 border-sky-200 hover:border-sky-600 bg-sky-50/50 text-center"
                   >
                     <div className="font-extrabold text-lg text-sky-900">1 – 2</div>
-                    <div className="text-[11px] text-sky-700 truncate">{resolveName(selectedMatch.p2)} wins (2–1 pts)</div>
+                    <div className="text-[11px] text-sky-700 truncate">{selectedMatch.displayP2} wins (2–1 pts)</div>
                   </button>
                   <button
                     onClick={() => saveMatchResult(selectedMatch.id, 0, 2)}
                     className="p-3 rounded-xl border-2 border-sky-200 hover:border-sky-600 bg-sky-50/50 text-center"
                   >
                     <div className="font-extrabold text-lg text-sky-900">0 – 2</div>
-                    <div className="text-[11px] text-sky-700 truncate">{resolveName(selectedMatch.p2)} wins (3 pts)</div>
+                    <div className="text-[11px] text-sky-700 truncate">{selectedMatch.displayP2} wins (3 pts)</div>
                   </button>
                 </div>
 
@@ -1148,7 +1978,7 @@
 
           {/* ORGANISER PIN MODAL */}
           {showPinModal && (
-            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+            <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 no-print">
               <form onSubmit={handlePinSubmit} className="bg-white rounded-2xl max-w-xs w-full p-5 shadow-xl">
                 <h3 className="font-bold text-base text-slate-900 mb-1">Organiser Unlock</h3>
                 <p className="text-xs text-slate-500 mb-3">Default PIN is <strong>1234</strong> (you can change it once logged in).</p>
