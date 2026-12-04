@@ -56,59 +56,79 @@
 
     // =========================================================================
     // 2. SOBG 2026/27 PARTICIPANTS, PAIRS & SCHEDULE
+    //    - 1EJ Singles: 7 in Grp A (incl. Danny Moses & Tony Panella)
+    //                   8 in Grp B (incl. Joy Goddard & Karen Panella)
+    //      Couples split across groups: Alan/Joy, Dave/Sue Priestley, Tony/Karen Panella
+    //    - 1EJ Pairs: 7 pairs (P1-P6 + P7 Danny Moses & Karen Panella)
+    //    - Cribbage Singles: 6 in Grp A (incl. Karen Panella)
+    //                        5 in Grp B (incl. Tony Panella)
+    //      Couples split across groups: Dave/Sue Priestley, Tony/Karen Panella
+    //    - Cribbage Pairs: 4 pairs (6-round double round-robin + Position Finals)
     // =========================================================================
     const INITIAL_PARTICIPANTS = {
-      // 1-Eyed Jack Singles - Group A (7)
+      // 1-Eyed Jack Singles - Group A (7 players -> 7 rounds with 1 bye/round)
       A1: "Danny (Organiser)",
       A2: "Alan Mills",
-      A3: "Joy Goddard",
-      A4: "Anita Spencer",
-      A5: "Paul Almond",
-      A6: "Colin Hobbs",
-      A7: "Karl Fairclough",
-      // 1-Eyed Jack Singles - Group B (6)
+      A3: "Anita Spencer",
+      A4: "Paul Almond",
+      A5: "Sue Priestley",
+      A6: "Karl Fairclough",
+      A7: "Tony Panella",
+
+      // 1-Eyed Jack Singles - Group B (8 players -> 7 rounds, 0 byes)
       B1: "Dave Callaway",
-      B2: "Jonathan",
+      B2: "Jonathan Stobbart",
       B3: "Dave Priestley",
-      B4: "Sue Priestley",
+      B4: "Colin Hobbs",
       B5: "Graham Andrews",
       B6: "Anita Hart",
-      // 1-Eyed Jack Pairs (6 Active Pairs + Danny as Reserve R1)
+      B7: "Joy Goddard",
+      B8: "Karen Panella",
+
+      // 1-Eyed Jack Pairs (7 pairs -> 7 rounds with 1 bye/round)
       P1: "Nola Bayley & Pete Bayley",
       P2: "Sue Priestley & Alan Mills",
       P3: "Joy Goddard & Colin Hobbs",
       P4: "Anita Spencer & Paul Almond",
       P5: "Karl Fairclough & Graham Andrews",
-      P6: "Dave Callaway & Jonathan",
-      R1: "Danny (Organiser) — Reserve",
-      // Cribbage Singles - Group A (5)
+      P6: "Dave Callaway & Jonathan Stobbart",
+      P7: "Danny Moses & Karen Panella",
+
+      // Cribbage Singles - Group A (6 players -> 5 rounds, 0 byes)
       CSA1: "Anita Spencer",
       CSA2: "Paul Almond",
-      CSA3: "Colin Hobbs",
+      CSA3: "Sue Priestley",
       CSA4: "Karl Fairclough",
       CSA5: "Dave Callaway",
-      // Cribbage Singles - Group B (4)
+      CSA6: "Karen Panella",
+
+      // Cribbage Singles - Group B (5 players -> 5 rounds with 1 bye/round)
       CSB1: "Dave Priestley",
       CSB2: "Paul Spencer",
-      CSB3: "Sue Priestley",
+      CSB3: "Colin Hobbs",
       CSB4: "Graham Hart",
-      // Cribbage Pairs (4 Fixed)
+      CSB5: "Tony Panella",
+
+      // Cribbage Pairs (4 pairs -> 6-round double round-robin)
       CP1: "Anita Spencer & Graham Hart",
-      CP2: "Colin Hobbs & Jonathan",
+      CP2: "Colin Hobbs & Jonathan Stobbart",
       CP3: "Karl Fairclough & Sue Priestley",
       CP4: "Dave Callaway & Dave Priestley",
+
+      // Reserve Slot (Open)
+      R1: "Open / Reserve",
     };
 
     const BASE_FRIDAY_DATES = [
       "2026-12-04",
       "2026-12-11",
-      "2026-12-18",
       "2027-01-08",
       "2027-01-15",
       "2027-01-22",
       "2027-01-29",
       "2027-02-05",
       "2027-02-12",
+      "2027-02-19",
     ];
 
     const NIGHTS_TEMPLATE = [
@@ -122,28 +142,32 @@
               { id: "1ej-sa-r1-1", league: "1ej_sa", p1: "A2", p2: "A7" },
               { id: "1ej-sa-r1-2", league: "1ej_sa", p1: "A3", p2: "A6" },
               { id: "1ej-sa-r1-3", league: "1ej_sa", p1: "A4", p2: "A5" },
-              { id: "1ej-sb-r1-1", league: "1ej_sb", p1: "B1", p2: "B6" },
-              { id: "1ej-sb-r1-2", league: "1ej_sb", p1: "B2", p2: "B5" },
-              { id: "1ej-sb-r1-3", league: "1ej_sb", p1: "B3", p2: "B4" },
+              { id: "1ej-sb-r1-1", league: "1ej_sb", p1: "B1", p2: "B8" },
+              { id: "1ej-sb-r1-2", league: "1ej_sb", p1: "B2", p2: "B7" },
+              { id: "1ej-sb-r1-3", league: "1ej_sb", p1: "B3", p2: "B6" },
             ],
           },
           {
-            wave: "Wave 2 — 1-Eyed Jack Pairs (Round 1)",
-            boards: "3 Boards",
+            wave: "Wave 2 — 1EJ Singles R1 (Cont.) & 1-Eyed Jack Pairs (Round 1)",
+            boards: "4 Boards • Bye: P1",
             matches: [
-              { id: "1ej-p-r1-1", league: "1ej_p", p1: "P1", p2: "P6" },
-              { id: "1ej-p-r1-2", league: "1ej_p", p1: "P2", p2: "P5" },
-              { id: "1ej-p-r1-3", league: "1ej_p", p1: "P3", p2: "P4" },
+              { id: "1ej-sb-r1-4", league: "1ej_sb", p1: "B4", p2: "B5" },
+              { id: "1ej-p-r1-1",  league: "1ej_p",  p1: "P2", p2: "P7" },
+              { id: "1ej-p-r1-2",  league: "1ej_p",  p1: "P3", p2: "P6" },
+              { id: "1ej-p-r1-3",  league: "1ej_p",  p1: "P4", p2: "P5" },
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Singles (Round 1)",
-            boards: "4 Cribbage Boards • Byes: CSA1, CSB4",
+            wave: "Wave 3 — Cribbage Singles (Round 1) & Cribbage Pairs (Round 1)",
+            boards: "5 Cribbage Boards • Bye: CSB1",
             matches: [
-              { id: "cr-sa-r1-1", league: "cr_sa", p1: "CSA2", p2: "CSA5" },
-              { id: "cr-sa-r1-2", league: "cr_sa", p1: "CSA3", p2: "CSA4" },
-              { id: "cr-sb-r1-1", league: "cr_sb", p1: "CSB1", p2: "CSB3" },
-              { id: "cr-sb-r1-2", league: "cr_sb", p1: "CSB2", p2: "CSB4" },
+              { id: "cr-sa-r1-1", league: "cr_sa", p1: "CSA1", p2: "CSA6" },
+              { id: "cr-sa-r1-2", league: "cr_sa", p1: "CSA2", p2: "CSA5" },
+              { id: "cr-sa-r1-3", league: "cr_sa", p1: "CSA3", p2: "CSA4" },
+              { id: "cr-sb-r1-1", league: "cr_sb", p1: "CSB2", p2: "CSB5" },
+              { id: "cr-sb-r1-2", league: "cr_sb", p1: "CSB3", p2: "CSB4" },
+              { id: "cr-p-r1-1",  league: "cr_p",  p1: "CP1",  p2: "CP4" },
+              { id: "cr-p-r1-2",  league: "cr_p",  p1: "CP2",  p2: "CP3" },
             ],
           },
         ],
@@ -153,31 +177,37 @@
         waves: [
           {
             wave: "Wave 1 — 1-Eyed Jack Singles (Round 2)",
-            boards: "6 Boards • Bye: A4",
+            boards: "6 Boards • Bye: A2",
             matches: [
-              { id: "1ej-sa-r2-1", league: "1ej_sa", p1: "A1", p2: "A7" },
-              { id: "1ej-sa-r2-2", league: "1ej_sa", p1: "A2", p2: "A6" },
-              { id: "1ej-sa-r2-3", league: "1ej_sa", p1: "A3", p2: "A5" },
-              { id: "1ej-sb-r2-1", league: "1ej_sb", p1: "B1", p2: "B5" },
-              { id: "1ej-sb-r2-2", league: "1ej_sb", p1: "B6", p2: "B4" },
-              { id: "1ej-sb-r2-3", league: "1ej_sb", p1: "B2", p2: "B3" },
+              { id: "1ej-sa-r2-1", league: "1ej_sa", p1: "A3", p2: "A1" },
+              { id: "1ej-sa-r2-2", league: "1ej_sa", p1: "A4", p2: "A7" },
+              { id: "1ej-sa-r2-3", league: "1ej_sa", p1: "A5", p2: "A6" },
+              { id: "1ej-sb-r2-1", league: "1ej_sb", p1: "B1", p2: "B7" },
+              { id: "1ej-sb-r2-2", league: "1ej_sb", p1: "B8", p2: "B6" },
+              { id: "1ej-sb-r2-3", league: "1ej_sb", p1: "B2", p2: "B5" },
             ],
           },
           {
-            wave: "Wave 2 — 1-Eyed Jack Pairs (Round 2)",
-            boards: "3 Boards",
+            wave: "Wave 2 — 1EJ Singles R2 (Cont.) & 1-Eyed Jack Pairs (Round 2)",
+            boards: "4 Boards • Bye: P2",
             matches: [
-              { id: "1ej-p-r2-1", league: "1ej_p", p1: "P1", p2: "P5" },
-              { id: "1ej-p-r2-2", league: "1ej_p", p1: "P6", p2: "P4" },
-              { id: "1ej-p-r2-3", league: "1ej_p", p1: "P2", p2: "P3" },
+              { id: "1ej-sb-r2-4", league: "1ej_sb", p1: "B3", p2: "B4" },
+              { id: "1ej-p-r2-1",  league: "1ej_p",  p1: "P3", p2: "P1" },
+              { id: "1ej-p-r2-2",  league: "1ej_p",  p1: "P4", p2: "P7" },
+              { id: "1ej-p-r2-3",  league: "1ej_p",  p1: "P5", p2: "P6" },
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Pairs (Round 1)",
-            boards: "2 Cribbage Boards",
+            wave: "Wave 3 — Cribbage Singles (Round 2) & Cribbage Pairs (Round 2)",
+            boards: "5 Cribbage Boards • Bye: CSB2",
             matches: [
-              { id: "cr-p-r1-1", league: "cr_p", p1: "CP1", p2: "CP4" },
-              { id: "cr-p-r1-2", league: "cr_p", p1: "CP2", p2: "CP3" },
+              { id: "cr-sa-r2-1", league: "cr_sa", p1: "CSA1", p2: "CSA5" },
+              { id: "cr-sa-r2-2", league: "cr_sa", p1: "CSA6", p2: "CSA4" },
+              { id: "cr-sa-r2-3", league: "cr_sa", p1: "CSA2", p2: "CSA3" },
+              { id: "cr-sb-r2-1", league: "cr_sb", p1: "CSB3", p2: "CSB1" },
+              { id: "cr-sb-r2-2", league: "cr_sb", p1: "CSB4", p2: "CSB5" },
+              { id: "cr-p-r2-1",  league: "cr_p",  p1: "CP1",  p2: "CP3" },
+              { id: "cr-p-r2-2",  league: "cr_p",  p1: "CP4",  p2: "CP2" },
             ],
           },
         ],
@@ -189,30 +219,35 @@
             wave: "Wave 1 — 1-Eyed Jack Singles (Round 3)",
             boards: "6 Boards • Bye: A3",
             matches: [
-              { id: "1ej-sa-r3-1", league: "1ej_sa", p1: "A1", p2: "A6" },
-              { id: "1ej-sa-r3-2", league: "1ej_sa", p1: "A7", p2: "A5" },
-              { id: "1ej-sa-r3-3", league: "1ej_sa", p1: "A2", p2: "A4" },
-              { id: "1ej-sb-r3-1", league: "1ej_sb", p1: "B1", p2: "B4" },
-              { id: "1ej-sb-r3-2", league: "1ej_sb", p1: "B5", p2: "B3" },
-              { id: "1ej-sb-r3-3", league: "1ej_sb", p1: "B6", p2: "B2" },
+              { id: "1ej-sa-r3-1", league: "1ej_sa", p1: "A4", p2: "A2" },
+              { id: "1ej-sa-r3-2", league: "1ej_sa", p1: "A5", p2: "A1" },
+              { id: "1ej-sa-r3-3", league: "1ej_sa", p1: "A6", p2: "A7" },
+              { id: "1ej-sb-r3-1", league: "1ej_sb", p1: "B1", p2: "B6" },
+              { id: "1ej-sb-r3-2", league: "1ej_sb", p1: "B7", p2: "B5" },
+              { id: "1ej-sb-r3-3", league: "1ej_sb", p1: "B8", p2: "B4" },
             ],
           },
           {
-            wave: "Wave 2 — Cribbage Singles (Round 2)",
-            boards: "4 Cribbage Boards • Bye: CSA5",
+            wave: "Wave 2 — 1EJ Singles R3 (Cont.) & 1-Eyed Jack Pairs (Round 3)",
+            boards: "4 Boards • Bye: P3",
             matches: [
-              { id: "cr-sa-r2-1", league: "cr_sa", p1: "CSA1", p2: "CSA4" },
-              { id: "cr-sa-r2-2", league: "cr_sa", p1: "CSA2", p2: "CSA3" },
-              { id: "cr-sb-r2-1", league: "cr_sb", p1: "CSB1", p2: "CSB2" },
-              { id: "cr-sb-r2-2", league: "cr_sb", p1: "CSB3", p2: "CSB4" },
+              { id: "1ej-sb-r3-4", league: "1ej_sb", p1: "B2", p2: "B3" },
+              { id: "1ej-p-r3-1",  league: "1ej_p",  p1: "P4", p2: "P2" },
+              { id: "1ej-p-r3-2",  league: "1ej_p",  p1: "P5", p2: "P1" },
+              { id: "1ej-p-r3-3",  league: "1ej_p",  p1: "P6", p2: "P7" },
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Pairs (Round 2)",
-            boards: "2 Cribbage Boards",
+            wave: "Wave 3 — Cribbage Singles (Round 3) & Cribbage Pairs (Round 3)",
+            boards: "5 Cribbage Boards • Bye: CSB3",
             matches: [
-              { id: "cr-p-r2-1", league: "cr_p", p1: "CP1", p2: "CP3" },
-              { id: "cr-p-r2-2", league: "cr_p", p1: "CP4", p2: "CP2" },
+              { id: "cr-sa-r3-1", league: "cr_sa", p1: "CSA1", p2: "CSA4" },
+              { id: "cr-sa-r3-2", league: "cr_sa", p1: "CSA5", p2: "CSA3" },
+              { id: "cr-sa-r3-3", league: "cr_sa", p1: "CSA6", p2: "CSA2" },
+              { id: "cr-sb-r3-1", league: "cr_sb", p1: "CSB4", p2: "CSB2" },
+              { id: "cr-sb-r3-2", league: "cr_sb", p1: "CSB5", p2: "CSB1" },
+              { id: "cr-p-r3-1",  league: "cr_p",  p1: "CP1",  p2: "CP2" },
+              { id: "cr-p-r3-2",  league: "cr_p",  p1: "CP3",  p2: "CP4" },
             ],
           },
         ],
@@ -222,33 +257,37 @@
         waves: [
           {
             wave: "Wave 1 — 1-Eyed Jack Singles (Round 4)",
-            boards: "6 Boards • Bye: A2",
+            boards: "6 Boards • Bye: A4",
             matches: [
-              { id: "1ej-sa-r4-1", league: "1ej_sa", p1: "A1", p2: "A5" },
-              { id: "1ej-sa-r4-2", league: "1ej_sa", p1: "A6", p2: "A4" },
-              { id: "1ej-sa-r4-3", league: "1ej_sa", p1: "A7", p2: "A3" },
-              { id: "1ej-sb-r4-1", league: "1ej_sb", p1: "B1", p2: "B3" },
-              { id: "1ej-sb-r4-2", league: "1ej_sb", p1: "B4", p2: "B2" },
-              { id: "1ej-sb-r4-3", league: "1ej_sb", p1: "B5", p2: "B6" },
+              { id: "1ej-sa-r4-1", league: "1ej_sa", p1: "A5", p2: "A3" },
+              { id: "1ej-sa-r4-2", league: "1ej_sa", p1: "A6", p2: "A2" },
+              { id: "1ej-sa-r4-3", league: "1ej_sa", p1: "A7", p2: "A1" },
+              { id: "1ej-sb-r4-1", league: "1ej_sb", p1: "B1", p2: "B5" },
+              { id: "1ej-sb-r4-2", league: "1ej_sb", p1: "B6", p2: "B4" },
+              { id: "1ej-sb-r4-3", league: "1ej_sb", p1: "B7", p2: "B3" },
             ],
           },
           {
-            wave: "Wave 2 — 1-Eyed Jack Pairs (Round 3)",
-            boards: "3 Boards",
+            wave: "Wave 2 — 1EJ Singles R4 (Cont.) & 1-Eyed Jack Pairs (Round 4)",
+            boards: "4 Boards • Bye: P4",
             matches: [
-              { id: "1ej-p-r3-1", league: "1ej_p", p1: "P1", p2: "P4" },
-              { id: "1ej-p-r3-2", league: "1ej_p", p1: "P5", p2: "P3" },
-              { id: "1ej-p-r3-3", league: "1ej_p", p1: "P6", p2: "P2" },
+              { id: "1ej-sb-r4-4", league: "1ej_sb", p1: "B8", p2: "B2" },
+              { id: "1ej-p-r4-1",  league: "1ej_p",  p1: "P5", p2: "P3" },
+              { id: "1ej-p-r4-2",  league: "1ej_p",  p1: "P6", p2: "P2" },
+              { id: "1ej-p-r4-3",  league: "1ej_p",  p1: "P7", p2: "P1" },
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Singles (Round 3)",
-            boards: "4 Cribbage Boards • Bye: CSA4",
+            wave: "Wave 3 — Cribbage Singles (Round 4) & Cribbage Pairs (Round 4)",
+            boards: "5 Cribbage Boards • Bye: CSB4",
             matches: [
-              { id: "cr-sa-r3-1", league: "cr_sa", p1: "CSA1", p2: "CSA3" },
-              { id: "cr-sa-r3-2", league: "cr_sa", p1: "CSA5", p2: "CSA2" },
-              { id: "cr-sb-r3-1", league: "cr_sb", p1: "CSB1", p2: "CSB4" },
-              { id: "cr-sb-r3-2", league: "cr_sb", p1: "CSB2", p2: "CSB3" },
+              { id: "cr-sa-r4-1", league: "cr_sa", p1: "CSA1", p2: "CSA3" },
+              { id: "cr-sa-r4-2", league: "cr_sa", p1: "CSA4", p2: "CSA2" },
+              { id: "cr-sa-r4-3", league: "cr_sa", p1: "CSA5", p2: "CSA6" },
+              { id: "cr-sb-r4-1", league: "cr_sb", p1: "CSB5", p2: "CSB3" },
+              { id: "cr-sb-r4-2", league: "cr_sb", p1: "CSB1", p2: "CSB2" },
+              { id: "cr-p-r4-1",  league: "cr_p",  p1: "CP4",  p2: "CP1" },
+              { id: "cr-p-r4-2",  league: "cr_p",  p1: "CP3",  p2: "CP2" },
             ],
           },
         ],
@@ -258,31 +297,37 @@
         waves: [
           {
             wave: "Wave 1 — 1-Eyed Jack Singles (Round 5)",
-            boards: "6 Boards (Final Group B Round) • Bye: A7",
+            boards: "6 Boards • Bye: A5",
             matches: [
-              { id: "1ej-sa-r5-1", league: "1ej_sa", p1: "A1", p2: "A4" },
-              { id: "1ej-sa-r5-2", league: "1ej_sa", p1: "A5", p2: "A3" },
-              { id: "1ej-sa-r5-3", league: "1ej_sa", p1: "A6", p2: "A2" },
-              { id: "1ej-sb-r5-1", league: "1ej_sb", p1: "B1", p2: "B2" },
-              { id: "1ej-sb-r5-2", league: "1ej_sb", p1: "B3", p2: "B6" },
-              { id: "1ej-sb-r5-3", league: "1ej_sb", p1: "B4", p2: "B5" },
+              { id: "1ej-sa-r5-1", league: "1ej_sa", p1: "A6", p2: "A4" },
+              { id: "1ej-sa-r5-2", league: "1ej_sa", p1: "A7", p2: "A3" },
+              { id: "1ej-sa-r5-3", league: "1ej_sa", p1: "A1", p2: "A2" },
+              { id: "1ej-sb-r5-1", league: "1ej_sb", p1: "B1", p2: "B4" },
+              { id: "1ej-sb-r5-2", league: "1ej_sb", p1: "B5", p2: "B3" },
+              { id: "1ej-sb-r5-3", league: "1ej_sb", p1: "B6", p2: "B2" },
             ],
           },
           {
-            wave: "Wave 2 — 1-Eyed Jack Pairs (Round 4)",
-            boards: "3 Boards",
+            wave: "Wave 2 — 1EJ Singles R5 (Cont.) & 1-Eyed Jack Pairs (Round 5)",
+            boards: "4 Boards • Bye: P5",
             matches: [
-              { id: "1ej-p-r4-1", league: "1ej_p", p1: "P1", p2: "P3" },
-              { id: "1ej-p-r4-2", league: "1ej_p", p1: "P4", p2: "P2" },
-              { id: "1ej-p-r4-3", league: "1ej_p", p1: "P5", p2: "P6" },
+              { id: "1ej-sb-r5-4", league: "1ej_sb", p1: "B7", p2: "B8" },
+              { id: "1ej-p-r5-1",  league: "1ej_p",  p1: "P6", p2: "P4" },
+              { id: "1ej-p-r5-2",  league: "1ej_p",  p1: "P7", p2: "P3" },
+              { id: "1ej-p-r5-3",  league: "1ej_p",  p1: "P1", p2: "P2" },
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Pairs (Round 3)",
-            boards: "2 Cribbage Boards (Final Group Round)",
+            wave: "Wave 3 — Cribbage Singles (Final Group Round 5) & Cribbage Pairs (Round 5)",
+            boards: "5 Cribbage Boards • Bye: CSB5",
             matches: [
-              { id: "cr-p-r3-1", league: "cr_p", p1: "CP1", p2: "CP2" },
-              { id: "cr-p-r3-2", league: "cr_p", p1: "CP3", p2: "CP4" },
+              { id: "cr-sa-r5-1", league: "cr_sa", p1: "CSA1", p2: "CSA2" },
+              { id: "cr-sa-r5-2", league: "cr_sa", p1: "CSA3", p2: "CSA6" },
+              { id: "cr-sa-r5-3", league: "cr_sa", p1: "CSA4", p2: "CSA5" },
+              { id: "cr-sb-r5-1", league: "cr_sb", p1: "CSB1", p2: "CSB4" },
+              { id: "cr-sb-r5-2", league: "cr_sb", p1: "CSB2", p2: "CSB3" },
+              { id: "cr-p-r5-1",  league: "cr_p",  p1: "CP3",  p2: "CP1" },
+              { id: "cr-p-r5-2",  league: "cr_p",  p1: "CP2",  p2: "CP4" },
             ],
           },
         ],
@@ -291,29 +336,33 @@
         night: 6,
         waves: [
           {
-            wave: "Wave 1 — 1-Eyed Jack Singles Grp A (Round 6)",
-            boards: "3 Boards • Bye: A6 (Grp B Catch-Up Slot)",
+            wave: "Wave 1 — 1-Eyed Jack Singles (Round 6)",
+            boards: "6 Boards • Bye: A6",
             matches: [
-              { id: "1ej-sa-r6-1", league: "1ej_sa", p1: "A1", p2: "A3" },
-              { id: "1ej-sa-r6-2", league: "1ej_sa", p1: "A4", p2: "A2" },
-              { id: "1ej-sa-r6-3", league: "1ej_sa", p1: "A5", p2: "A7" },
+              { id: "1ej-sa-r6-1", league: "1ej_sa", p1: "A7", p2: "A5" },
+              { id: "1ej-sa-r6-2", league: "1ej_sa", p1: "A1", p2: "A4" },
+              { id: "1ej-sa-r6-3", league: "1ej_sa", p1: "A2", p2: "A3" },
+              { id: "1ej-sb-r6-1", league: "1ej_sb", p1: "B1", p2: "B3" },
+              { id: "1ej-sb-r6-2", league: "1ej_sb", p1: "B4", p2: "B2" },
+              { id: "1ej-sb-r6-3", league: "1ej_sb", p1: "B5", p2: "B8" },
             ],
           },
           {
-            wave: "Wave 2 — 1-Eyed Jack Pairs (Round 5)",
-            boards: "3 Boards (Final Group Round)",
+            wave: "Wave 2 — 1EJ Singles R6 (Cont.) & 1-Eyed Jack Pairs (Round 6)",
+            boards: "4 Boards • Bye: P6",
             matches: [
-              { id: "1ej-p-r5-1", league: "1ej_p", p1: "P1", p2: "P2" },
-              { id: "1ej-p-r5-2", league: "1ej_p", p1: "P3", p2: "P6" },
-              { id: "1ej-p-r5-3", league: "1ej_p", p1: "P4", p2: "P5" },
+              { id: "1ej-sb-r6-4", league: "1ej_sb", p1: "B6", p2: "B7" },
+              { id: "1ej-p-r6-1",  league: "1ej_p",  p1: "P7", p2: "P5" },
+              { id: "1ej-p-r6-2",  league: "1ej_p",  p1: "P1", p2: "P4" },
+              { id: "1ej-p-r6-3",  league: "1ej_p",  p1: "P2", p2: "P3" },
             ],
           },
           {
-            wave: "Wave 3 — Cribbage Singles Grp A (Round 4)",
-            boards: "2 Cribbage Boards • Bye: CSA3",
+            wave: "Wave 3 — Cribbage Pairs (Final Group Round 6)",
+            boards: "2 Cribbage Boards",
             matches: [
-              { id: "cr-sa-r4-1", league: "cr_sa", p1: "CSA1", p2: "CSA2" },
-              { id: "cr-sa-r4-2", league: "cr_sa", p1: "CSA4", p2: "CSA5" },
+              { id: "cr-p-r6-1", league: "cr_p", p1: "CP2", p2: "CP1" },
+              { id: "cr-p-r6-2", league: "cr_p", p1: "CP4", p2: "CP3" },
             ],
           },
         ],
@@ -322,28 +371,25 @@
         night: 7,
         waves: [
           {
-            wave: "Wave 1 — 1-Eyed Jack Singles Grp A (Round 7)",
-            boards: "3 Boards (Final Group Round) • Bye: A5",
+            wave: "Wave 1 — 1-Eyed Jack Singles (Final Group Round 7)",
+            boards: "6 Boards • Bye: A7",
             matches: [
-              { id: "1ej-sa-r7-1", league: "1ej_sa", p1: "A1", p2: "A2" },
-              { id: "1ej-sa-r7-2", league: "1ej_sa", p1: "A3", p2: "A7" },
-              { id: "1ej-sa-r7-3", league: "1ej_sa", p1: "A4", p2: "A6" },
+              { id: "1ej-sa-r7-1", league: "1ej_sa", p1: "A1", p2: "A6" },
+              { id: "1ej-sa-r7-2", league: "1ej_sa", p1: "A2", p2: "A5" },
+              { id: "1ej-sa-r7-3", league: "1ej_sa", p1: "A3", p2: "A4" },
+              { id: "1ej-sb-r7-1", league: "1ej_sb", p1: "B1", p2: "B2" },
+              { id: "1ej-sb-r7-2", league: "1ej_sb", p1: "B3", p2: "B8" },
+              { id: "1ej-sb-r7-3", league: "1ej_sb", p1: "B4", p2: "B7" },
             ],
           },
           {
-            wave: "Wave 2 — Cribbage Singles Grp A (Round 5)",
-            boards: "2 Cribbage Boards (Final Group Round) • Bye: CSA2",
+            wave: "Wave 2 — 1EJ Singles R7 (Cont.) & 1-Eyed Jack Pairs (Final Group Round 7)",
+            boards: "4 Boards • Bye: P7",
             matches: [
-              { id: "cr-sa-r5-1", league: "cr_sa", p1: "CSA3", p2: "CSA5" },
-              { id: "cr-sa-r5-2", league: "cr_sa", p1: "CSA1", p2: "CSA4" },
-            ],
-          },
-          {
-            wave: "Wave 3 — Cribbage Pairs Finals",
-            boards: "2 Cribbage Boards",
-            matches: [
-              { id: "cr-p-fin-1", league: "cr_p_ko", p1: "1st Crib Pairs", p2: "2nd Crib Pairs", isKO: true, ko1: { src: "rank", grp: "cr_p", pos: 0 }, ko2: { src: "rank", grp: "cr_p", pos: 1 } },
-              { id: "cr-p-fin-2", league: "cr_p_ko", p1: "3rd Crib Pairs", p2: "4th Crib Pairs", isKO: true, ko1: { src: "rank", grp: "cr_p", pos: 2 }, ko2: { src: "rank", grp: "cr_p", pos: 3 } },
+              { id: "1ej-sb-r7-4", league: "1ej_sb", p1: "B5", p2: "B6" },
+              { id: "1ej-p-r7-1",  league: "1ej_p",  p1: "P1", p2: "P6" },
+              { id: "1ej-p-r7-2",  league: "1ej_p",  p1: "P2", p2: "P5" },
+              { id: "1ej-p-r7-3",  league: "1ej_p",  p1: "P3", p2: "P4" },
             ],
           },
         ],
@@ -352,32 +398,25 @@
         night: 8,
         waves: [
           {
-            wave: "Wave 1 — 1-Eyed Jack Singles Classification Semis",
-            boards: "6 Boards (All 13 Ranked • 7th Grp A Bye)",
+            wave: "Wave 1 — 1-Eyed Jack Singles Cross-Group Position Finals (5th–14th)",
+            boards: "5 Boards • 8th Grp B = 15th",
             matches: [
-              { id: "1ej-s-sf1", league: "1ej_s_ko", p1: "1st Grp A", p2: "2nd Grp B", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 0 }, ko2: { src: "rank", grp: "1ej_sb", pos: 1 } },
-              { id: "1ej-s-sf2", league: "1ej_s_ko", p1: "1st Grp B", p2: "2nd Grp A", isKO: true, ko1: { src: "rank", grp: "1ej_sb", pos: 0 }, ko2: { src: "rank", grp: "1ej_sa", pos: 1 } },
-              { id: "1ej-s-sf3", league: "1ej_s_ko", p1: "3rd Grp A", p2: "4th Grp B", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 2 }, ko2: { src: "rank", grp: "1ej_sb", pos: 3 } },
-              { id: "1ej-s-sf4", league: "1ej_s_ko", p1: "3rd Grp B", p2: "4th Grp A", isKO: true, ko1: { src: "rank", grp: "1ej_sb", pos: 2 }, ko2: { src: "rank", grp: "1ej_sa", pos: 3 } },
-              { id: "1ej-s-sf5", league: "1ej_s_ko", p1: "5th Grp A", p2: "6th Grp B", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 4 }, ko2: { src: "rank", grp: "1ej_sb", pos: 5 } },
-              { id: "1ej-s-sf6", league: "1ej_s_ko", p1: "5th Grp B", p2: "6th Grp A", isKO: true, ko1: { src: "rank", grp: "1ej_sb", pos: 4 }, ko2: { src: "rank", grp: "1ej_sa", pos: 5 } },
+              { id: "1ej-s-fin-3v3", league: "1ej_s_ko", p1: "3rd Grp A", p2: "3rd Grp B (5th/6th)",   isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 2 }, ko2: { src: "rank", grp: "1ej_sb", pos: 2 } },
+              { id: "1ej-s-fin-4v4", league: "1ej_s_ko", p1: "4th Grp A", p2: "4th Grp B (7th/8th)",   isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 3 }, ko2: { src: "rank", grp: "1ej_sb", pos: 3 } },
+              { id: "1ej-s-fin-5v5", league: "1ej_s_ko", p1: "5th Grp A", p2: "5th Grp B (9th/10th)",  isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 4 }, ko2: { src: "rank", grp: "1ej_sb", pos: 4 } },
+              { id: "1ej-s-fin-6v6", league: "1ej_s_ko", p1: "6th Grp A", p2: "6th Grp B (11th/12th)", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 5 }, ko2: { src: "rank", grp: "1ej_sb", pos: 5 } },
+              { id: "1ej-s-fin-7v7", league: "1ej_s_ko", p1: "7th Grp A", p2: "7th Grp B (13th/14th)", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 6 }, ko2: { src: "rank", grp: "1ej_sb", pos: 6 } },
             ],
           },
           {
-            wave: "Wave 2 — 1-Eyed Jack Pairs Finals",
-            boards: "3 Boards",
+            wave: "Wave 2 — Cribbage Singles Cross-Group Position Finals (1st–10th)",
+            boards: "5 Cribbage Boards • 6th Grp A = 11th",
             matches: [
-              { id: "1ej-p-fin-1", league: "1ej_p_ko", p1: "1st 1EJ Pairs", p2: "2nd 1EJ Pairs", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 0 }, ko2: { src: "rank", grp: "1ej_p", pos: 1 } },
-              { id: "1ej-p-fin-2", league: "1ej_p_ko", p1: "3rd 1EJ Pairs", p2: "4th 1EJ Pairs", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 2 }, ko2: { src: "rank", grp: "1ej_p", pos: 3 } },
-              { id: "1ej-p-fin-3", league: "1ej_p_ko", p1: "5th 1EJ Pairs", p2: "6th 1EJ Pairs", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 4 }, ko2: { src: "rank", grp: "1ej_p", pos: 5 } },
-            ],
-          },
-          {
-            wave: "Wave 3 — Cribbage Singles Semi-Finals",
-            boards: "2 Cribbage Boards",
-            matches: [
-              { id: "cr-s-sf1", league: "cr_s_ko", p1: "1st Crib Grp A", p2: "2nd Crib Grp B", isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 0 }, ko2: { src: "rank", grp: "cr_sb", pos: 1 } },
-              { id: "cr-s-sf2", league: "cr_s_ko", p1: "1st Crib Grp B", p2: "2nd Crib Grp A", isKO: true, ko1: { src: "rank", grp: "cr_sb", pos: 0 }, ko2: { src: "rank", grp: "cr_sa", pos: 1 } },
+              { id: "cr-s-fin-1v1", league: "cr_s_ko", p1: "1st Crib Grp A", p2: "1st Crib Grp B (1st/2nd)", isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 0 }, ko2: { src: "rank", grp: "cr_sb", pos: 0 } },
+              { id: "cr-s-fin-2v2", league: "cr_s_ko", p1: "2nd Crib Grp A", p2: "2nd Crib Grp B (3rd/4th)", isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 1 }, ko2: { src: "rank", grp: "cr_sb", pos: 1 } },
+              { id: "cr-s-fin-3v3", league: "cr_s_ko", p1: "3rd Crib Grp A", p2: "3rd Crib Grp B (5th/6th)", isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 2 }, ko2: { src: "rank", grp: "cr_sb", pos: 2 } },
+              { id: "cr-s-fin-4v4", league: "cr_s_ko", p1: "4th Crib Grp A", p2: "4th Crib Grp B (7th/8th)", isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 3 }, ko2: { src: "rank", grp: "cr_sb", pos: 3 } },
+              { id: "cr-s-fin-5v5", league: "cr_s_ko", p1: "5th Crib Grp A", p2: "5th Crib Grp B (9th/10th)",isKO: true, ko1: { src: "rank", grp: "cr_sa", pos: 4 }, ko2: { src: "rank", grp: "cr_sb", pos: 4 } },
             ],
           },
         ],
@@ -386,23 +425,28 @@
         night: 9,
         waves: [
           {
-            wave: "Wave 1 — 1-Eyed Jack Singles Finals (All 13 Positions)",
-            boards: "6 Boards",
+            wave: "Wave 1 — 1-Eyed Jack Singles Top-4 Position Finals (1st–4th)",
+            boards: "2 Boards • 1st Grp A vs 1st Grp B Protected for 1st/2nd",
             matches: [
-              { id: "1ej-s-f1", league: "1ej_s_ko", p1: "Winner SF1", p2: "Winner SF2 (1st/2nd)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf1", outcome: "win" }, ko2: { src: "outcome", matchId: "1ej-s-sf2", outcome: "win" } },
-              { id: "1ej-s-f2", league: "1ej_s_ko", p1: "Loser SF1", p2: "Loser SF2 (3rd/4th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf1", outcome: "lose" }, ko2: { src: "outcome", matchId: "1ej-s-sf2", outcome: "lose" } },
-              { id: "1ej-s-f3", league: "1ej_s_ko", p1: "Winner SF3", p2: "Winner SF4 (5th/6th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf3", outcome: "win" }, ko2: { src: "outcome", matchId: "1ej-s-sf4", outcome: "win" } },
-              { id: "1ej-s-f4", league: "1ej_s_ko", p1: "Loser SF3", p2: "Loser SF4 (7th/8th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf3", outcome: "lose" }, ko2: { src: "outcome", matchId: "1ej-s-sf4", outcome: "lose" } },
-              { id: "1ej-s-f5", league: "1ej_s_ko", p1: "Winner SF5", p2: "Winner SF6 (9th/10th)", isKO: true, ko1: { src: "outcome", matchId: "1ej-s-sf5", outcome: "win" }, ko2: { src: "outcome", matchId: "1ej-s-sf6", outcome: "win" } },
-              { id: "1ej-s-f6", league: "1ej_s_ko", p1: "7th Grp A", p2: "Loser SF6 (12th/13th)", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 6 }, ko2: { src: "outcome", matchId: "1ej-s-sf6", outcome: "lose" } },
+              { id: "1ej-s-fin-1v1", league: "1ej_s_ko", p1: "1st Grp A", p2: "1st Grp B (1st/2nd)", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 0 }, ko2: { src: "rank", grp: "1ej_sb", pos: 0 } },
+              { id: "1ej-s-fin-2v2", league: "1ej_s_ko", p1: "2nd Grp A", p2: "2nd Grp B (3rd/4th)", isKO: true, ko1: { src: "rank", grp: "1ej_sa", pos: 1 }, ko2: { src: "rank", grp: "1ej_sb", pos: 1 } },
             ],
           },
           {
-            wave: "Wave 2 — Cribbage Singles Grand Final",
+            wave: "Wave 2 — 1-Eyed Jack Pairs Position Finals",
+            boards: "3 Boards • 7th Pair = 7th",
+            matches: [
+              { id: "1ej-p-fin-1v2", league: "1ej_p_ko", p1: "1st 1EJ Pairs", p2: "2nd 1EJ Pairs (1st/2nd)", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 0 }, ko2: { src: "rank", grp: "1ej_p", pos: 1 } },
+              { id: "1ej-p-fin-3v4", league: "1ej_p_ko", p1: "3rd 1EJ Pairs", p2: "4th 1EJ Pairs (3rd/4th)", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 2 }, ko2: { src: "rank", grp: "1ej_p", pos: 3 } },
+              { id: "1ej-p-fin-5v6", league: "1ej_p_ko", p1: "5th 1EJ Pairs", p2: "6th 1EJ Pairs (5th/6th)", isKO: true, ko1: { src: "rank", grp: "1ej_p", pos: 4 }, ko2: { src: "rank", grp: "1ej_p", pos: 5 } },
+            ],
+          },
+          {
+            wave: "Wave 3 — Cribbage Pairs Position Finals",
             boards: "2 Cribbage Boards",
             matches: [
-              { id: "cr-s-f1", league: "cr_s_ko", p1: "Winner SF1", p2: "Winner SF2 (1st/2nd)", isKO: true, ko1: { src: "outcome", matchId: "cr-s-sf1", outcome: "win" }, ko2: { src: "outcome", matchId: "cr-s-sf2", outcome: "win" } },
-              { id: "cr-s-f2", league: "cr_s_ko", p1: "Loser SF1", p2: "Loser SF2 (3rd/4th)", isKO: true, ko1: { src: "outcome", matchId: "cr-s-sf1", outcome: "lose" }, ko2: { src: "outcome", matchId: "cr-s-sf2", outcome: "lose" } },
+              { id: "cr-p-fin-1v2", league: "cr_p_ko", p1: "1st Crib Pairs", p2: "2nd Crib Pairs (1st/2nd)", isKO: true, ko1: { src: "rank", grp: "cr_p", pos: 0 }, ko2: { src: "rank", grp: "cr_p", pos: 1 } },
+              { id: "cr-p-fin-3v4", league: "cr_p_ko", p1: "3rd Crib Pairs", p2: "4th Crib Pairs (3rd/4th)", isKO: true, ko1: { src: "rank", grp: "cr_p", pos: 2 }, ko2: { src: "rank", grp: "cr_p", pos: 3 } },
             ],
           },
         ],
@@ -410,24 +454,24 @@
     ];
 
     const LEAGUE_META = {
-      "1ej_sa": { label: "1EJ Singles — Grp A", badge: "bg-emerald-100 text-emerald-800" },
-      "1ej_sb": { label: "1EJ Singles — Grp B", badge: "bg-teal-100 text-teal-800" },
-      "1ej_p":  { label: "1EJ Pairs",           badge: "bg-amber-100 text-amber-800" },
-      "cr_sa":  { label: "Crib Singles — Grp A",badge: "bg-sky-100 text-sky-800" },
-      "cr_sb":  { label: "Crib Singles — Grp B",badge: "bg-indigo-100 text-indigo-800" },
-      "cr_p":   { label: "Crib Pairs",          badge: "bg-purple-100 text-purple-800" },
-      "1ej_s_ko":{ label: "1EJ Singles Playoff",badge: "bg-rose-100 text-rose-800" },
-      "1ej_p_ko":{ label: "1EJ Pairs Final",    badge: "bg-rose-100 text-rose-800" },
-      "cr_s_ko": { label: "Crib Singles Playoff",badge: "bg-rose-100 text-rose-800" },
-      "cr_p_ko": { label: "Crib Pairs Final",   badge: "bg-rose-100 text-rose-800" },
+      "1ej_sa":  { label: "1EJ Singles — Grp A", badge: "bg-emerald-100 text-emerald-800" },
+      "1ej_sb":  { label: "1EJ Singles — Grp B", badge: "bg-teal-100 text-teal-800" },
+      "1ej_p":   { label: "1EJ Pairs",           badge: "bg-amber-100 text-amber-800" },
+      "cr_sa":   { label: "Crib Singles — Grp A",badge: "bg-sky-100 text-sky-800" },
+      "cr_sb":   { label: "Crib Singles — Grp B",badge: "bg-indigo-100 text-indigo-800" },
+      "cr_p":    { label: "Crib Pairs",          badge: "bg-purple-100 text-purple-800" },
+      "1ej_s_ko":{ label: "1EJ Singles Final",   badge: "bg-rose-100 text-rose-800" },
+      "1ej_p_ko":{ label: "1EJ Pairs Final",     badge: "bg-rose-100 text-rose-800" },
+      "cr_s_ko": { label: "Crib Singles Final",  badge: "bg-rose-100 text-rose-800" },
+      "cr_p_ko": { label: "Crib Pairs Final",    badge: "bg-rose-100 text-rose-800" },
     };
 
     const DEFAULT_STANDINGS_GROUPS = [
       { id: "1ej_sa", title: "1-Eyed Jack Singles — Group A", codes: ["A1","A2","A3","A4","A5","A6","A7"] },
-      { id: "1ej_sb", title: "1-Eyed Jack Singles — Group B", codes: ["B1","B2","B3","B4","B5","B6"] },
-      { id: "1ej_p",  title: "1-Eyed Jack Pairs",             codes: ["P1","P2","P3","P4","P5","P6"] },
-      { id: "cr_sa",  title: "Cribbage Singles — Group A",    codes: ["CSA1","CSA2","CSA3","CSA4","CSA5"] },
-      { id: "cr_sb",  title: "Cribbage Singles — Group B",    codes: ["CSB1","CSB2","CSB3","CSB4"] },
+      { id: "1ej_sb", title: "1-Eyed Jack Singles — Group B", codes: ["B1","B2","B3","B4","B5","B6","B7","B8"] },
+      { id: "1ej_p",  title: "1-Eyed Jack Pairs",             codes: ["P1","P2","P3","P4","P5","P6","P7"] },
+      { id: "cr_sa",  title: "Cribbage Singles — Group A",    codes: ["CSA1","CSA2","CSA3","CSA4","CSA5","CSA6"] },
+      { id: "cr_sb",  title: "Cribbage Singles — Group B",    codes: ["CSB1","CSB2","CSB3","CSB4","CSB5"] },
       { id: "cr_p",   title: "Cribbage Pairs",                codes: ["CP1","CP2","CP3","CP4"] },
     ];
 
@@ -474,7 +518,7 @@
           setDbConnected(true);
           const data = snapshot.val();
           if (data) {
-            if (data.participants) setParticipants(data.participants);
+            if (data.participants) setParticipants({ ...INITIAL_PARTICIPANTS, ...data.participants });
             if (Array.isArray(data.nights) && data.nights.length > 0) setNights(data.nights);
             else setNights(NIGHTS_TEMPLATE);
             if (Array.isArray(data.standingsGroups) && data.standingsGroups.length > 0) {
@@ -547,7 +591,7 @@
                     t2.gf += s2; t2.ga += s1;
                     if (s1 === 2 && s2 === 0) { t1.w20 += 1; t1.pts += 3; t2.l02 += 1; }
                     else if (s1 === 2 && s2 === 1) { t1.w21 += 1; t1.pts += 2; t2.l12 += 1; t2.pts += 1; }
-                    else if (s1 === 1 && s2 === 2) { t2.w21 += 1; t2.pts += 2; t1.l12 += 1; t2.pts += 1; }
+                    else if (s1 === 1 && s2 === 2) { t2.w21 += 1; t2.pts += 2; t1.l12 += 1; t1.pts += 1; }
                     else if (s1 === 0 && s2 === 2) { t2.w20 += 1; t2.pts += 3; t1.l02 += 1; }
                   }
                 }
@@ -566,7 +610,7 @@
         return out;
       }, [participants, results, nights, standingsGroups]);
 
-      // Helper to resolve live names for any match (including knockout auto-population)
+      // Helper to resolve live names for any match (including position finals)
       const getMatchDisplayNames = useMemo(() => {
         const matchLookup = {};
         nights.forEach((n) => {
@@ -630,80 +674,66 @@
           };
         };
 
-        // 1. 1-Eyed Jack Singles
-        const ejSF1 = getWinnerLoser("1ej-s-sf1");
-        const ejSF2 = getWinnerLoser("1ej-s-sf2");
-        const ejSF3 = getWinnerLoser("1ej-s-sf3");
-        const ejSF4 = getWinnerLoser("1ej-s-sf4");
-        const ejSF5 = getWinnerLoser("1ej-s-sf5");
-        const ejSF6 = getWinnerLoser("1ej-s-sf6");
-
-        const ejF1 = getWinnerLoser("1ej-s-f1");
-        const ejF2 = getWinnerLoser("1ej-s-f2");
-        const ejF3 = getWinnerLoser("1ej-s-f3");
-        const ejF4 = getWinnerLoser("1ej-s-f4");
-        const ejF5 = getWinnerLoser("1ej-s-f5");
-        const ejF6 = getWinnerLoser("1ej-s-f6");
+        // 1. 1-Eyed Jack Singles (15 players -> 1st/2nd, 3rd/4th, ... 13th/14th, 15th)
+        const ej1v1 = getWinnerLoser("1ej-s-fin-1v1");
+        const ej2v2 = getWinnerLoser("1ej-s-fin-2v2");
+        const ej3v3 = getWinnerLoser("1ej-s-fin-3v3");
+        const ej4v4 = getWinnerLoser("1ej-s-fin-4v4");
+        const ej5v5 = getWinnerLoser("1ej-s-fin-5v5");
+        const ej6v6 = getWinnerLoser("1ej-s-fin-6v6");
+        const ej7v7 = getWinnerLoser("1ej-s-fin-7v7");
 
         const grpA1EJ = standingsByGroup["1ej_sa"] || [];
         const grpB1EJ = standingsByGroup["1ej_sb"] || [];
         const any1EJGroupPlayed = [...grpA1EJ, ...grpB1EJ].some((r) => r.p > 0);
 
         const ejSinglesPositions = [];
-        if (ejF1) {
-          ejSinglesPositions.push({ pos: "1st", name: ejF1.winner, confirmed: true });
-          ejSinglesPositions.push({ pos: "2nd", name: ejF1.loser, confirmed: true });
-        } else if (ejSF1 && ejSF2) {
-          ejSinglesPositions.push({ pos: "1st/2nd", name: `${ejSF1.winner} / ${ejSF2.winner}`, confirmed: false });
+        if (ej1v1) {
+          ejSinglesPositions.push({ pos: "1st", name: ej1v1.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "2nd", name: ej1v1.loser, confirmed: true });
         } else if (any1EJGroupPlayed && grpA1EJ[0] && grpB1EJ[0]) {
-          ejSinglesPositions.push({ pos: "Top Seeds", name: `${grpA1EJ[0].name} (A1), ${grpB1EJ[0].name} (B1)`, confirmed: false });
+          ejSinglesPositions.push({ pos: "1st/2nd Final", name: `${grpA1EJ[0].name} vs ${grpB1EJ[0].name}`, confirmed: false });
+        }
+        if (ej2v2) {
+          ejSinglesPositions.push({ pos: "3rd", name: ej2v2.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "4th", name: ej2v2.loser, confirmed: true });
+        }
+        if (ej3v3) {
+          ejSinglesPositions.push({ pos: "5th", name: ej3v3.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "6th", name: ej3v3.loser, confirmed: true });
+        }
+        if (ej4v4) {
+          ejSinglesPositions.push({ pos: "7th", name: ej4v4.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "8th", name: ej4v4.loser, confirmed: true });
+        }
+        if (ej5v5) {
+          ejSinglesPositions.push({ pos: "9th", name: ej5v5.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "10th", name: ej5v5.loser, confirmed: true });
+        }
+        if (ej6v6) {
+          ejSinglesPositions.push({ pos: "11th", name: ej6v6.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "12th", name: ej6v6.loser, confirmed: true });
+        }
+        if (ej7v7) {
+          ejSinglesPositions.push({ pos: "13th", name: ej7v7.winner, confirmed: true });
+          ejSinglesPositions.push({ pos: "14th", name: ej7v7.loser, confirmed: true });
+        }
+        if (grpB1EJ[7]) {
+          ejSinglesPositions.push({ pos: "15th", name: grpB1EJ[7].name, confirmed: any1EJGroupPlayed });
         }
 
-        if (ejF2) {
-          ejSinglesPositions.push({ pos: "3rd", name: ejF2.winner, confirmed: true });
-          ejSinglesPositions.push({ pos: "4th", name: ejF2.loser, confirmed: true });
-        } else if (ejSF1 && ejSF2) {
-          ejSinglesPositions.push({ pos: "3rd/4th", name: `${ejSF1.loser} / ${ejSF2.loser}`, confirmed: false });
-        }
-
-        if (ejF3) {
-          ejSinglesPositions.push({ pos: "5th", name: ejF3.winner, confirmed: true });
-          ejSinglesPositions.push({ pos: "6th", name: ejF3.loser, confirmed: true });
-        } else if (ejSF3 && ejSF4) {
-          ejSinglesPositions.push({ pos: "5th/6th", name: `${ejSF3.winner} / ${ejSF4.winner}`, confirmed: false });
-        }
-
-        if (ejF4) {
-          ejSinglesPositions.push({ pos: "7th", name: ejF4.winner, confirmed: true });
-          ejSinglesPositions.push({ pos: "8th", name: ejF4.loser, confirmed: true });
-        } else if (ejSF3 && ejSF4) {
-          ejSinglesPositions.push({ pos: "7th/8th", name: `${ejSF3.loser} / ${ejSF4.loser}`, confirmed: false });
-        }
-
-        if (ejF5) {
-          ejSinglesPositions.push({ pos: "9th", name: ejF5.winner, confirmed: true });
-          ejSinglesPositions.push({ pos: "10th", name: ejF5.loser, confirmed: true });
-        } else if (ejSF5 && ejSF6) {
-          ejSinglesPositions.push({ pos: "9th/10th", name: `${ejSF5.winner} / ${ejSF6.winner}`, confirmed: false });
-        }
-
-        if (ejF6) {
-          ejSinglesPositions.push({ pos: "12th", name: ejF6.winner, confirmed: true });
-          ejSinglesPositions.push({ pos: "13th", name: ejF6.loser, confirmed: true });
-        }
-
-        // 2. 1-Eyed Jack Pairs
-        const ejPFin1 = getWinnerLoser("1ej-p-fin-1");
-        const ejPFin2 = getWinnerLoser("1ej-p-fin-2");
-        const ejPFin3 = getWinnerLoser("1ej-p-fin-3");
+        // 2. 1-Eyed Jack Pairs (7 pairs)
+        const ejPFin1 = getWinnerLoser("1ej-p-fin-1v2");
+        const ejPFin2 = getWinnerLoser("1ej-p-fin-3v4");
+        const ejPFin3 = getWinnerLoser("1ej-p-fin-5v6");
         const ejPairsGroup = standingsByGroup["1ej_p"] || [];
         const ejPairsPositions = [];
         if (ejPFin1) {
           ejPairsPositions.push({ pos: "1st", name: ejPFin1.winner, confirmed: true });
           ejPairsPositions.push({ pos: "2nd", name: ejPFin1.loser, confirmed: true });
         } else if (ejPairsGroup[0] && ejPairsGroup[0].p > 0) {
-          ejPairsPositions.push({ pos: "1st (Group Leader)", name: ejPairsGroup[0].name, confirmed: false });
-          if (ejPairsGroup[1]) ejPairsPositions.push({ pos: "2nd (Group Runner-Up)", name: ejPairsGroup[1].name, confirmed: false });
+          ejPairsPositions.push({ pos: "1st (League)", name: ejPairsGroup[0].name, confirmed: false });
+          if (ejPairsGroup[1]) ejPairsPositions.push({ pos: "2nd (League)", name: ejPairsGroup[1].name, confirmed: false });
         }
         if (ejPFin2) {
           ejPairsPositions.push({ pos: "3rd", name: ejPFin2.winner, confirmed: true });
@@ -713,41 +743,56 @@
           ejPairsPositions.push({ pos: "5th", name: ejPFin3.winner, confirmed: true });
           ejPairsPositions.push({ pos: "6th", name: ejPFin3.loser, confirmed: true });
         }
+        if (ejPairsGroup[6]) {
+          ejPairsPositions.push({ pos: "7th", name: ejPairsGroup[6].name, confirmed: ejPairsGroup.some((r) => r.p > 0) });
+        }
 
-        // 3. Cribbage Singles
-        const crSF1 = getWinnerLoser("cr-s-sf1");
-        const crSF2 = getWinnerLoser("cr-s-sf2");
-        const crF1 = getWinnerLoser("cr-s-f1");
-        const crF2 = getWinnerLoser("cr-s-f2");
+        // 3. Cribbage Singles (11 players -> 1st/2nd ... 9th/10th, 11th)
+        const cr1v1 = getWinnerLoser("cr-s-fin-1v1");
+        const cr2v2 = getWinnerLoser("cr-s-fin-2v2");
+        const cr3v3 = getWinnerLoser("cr-s-fin-3v3");
+        const cr4v4 = getWinnerLoser("cr-s-fin-4v4");
+        const cr5v5 = getWinnerLoser("cr-s-fin-5v5");
         const crSGrpA = standingsByGroup["cr_sa"] || [];
         const crSGrpB = standingsByGroup["cr_sb"] || [];
         const cribSinglesPositions = [];
-        if (crF1) {
-          cribSinglesPositions.push({ pos: "1st", name: crF1.winner, confirmed: true });
-          cribSinglesPositions.push({ pos: "2nd", name: crF1.loser, confirmed: true });
-        } else if (crSF1 && crSF2) {
-          cribSinglesPositions.push({ pos: "1st/2nd", name: `${crSF1.winner} / ${crSF2.winner}`, confirmed: false });
+        if (cr1v1) {
+          cribSinglesPositions.push({ pos: "1st", name: cr1v1.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "2nd", name: cr1v1.loser, confirmed: true });
         } else if ([...crSGrpA, ...crSGrpB].some((r) => r.p > 0) && crSGrpA[0] && crSGrpB[0]) {
-          cribSinglesPositions.push({ pos: "Top Seeds", name: `${crSGrpA[0].name} (A1), ${crSGrpB[0].name} (B1)`, confirmed: false });
+          cribSinglesPositions.push({ pos: "1st/2nd Final", name: `${crSGrpA[0].name} vs ${crSGrpB[0].name}`, confirmed: false });
         }
-        if (crF2) {
-          cribSinglesPositions.push({ pos: "3rd", name: crF2.winner, confirmed: true });
-          cribSinglesPositions.push({ pos: "4th", name: crF2.loser, confirmed: true });
-        } else if (crSF1 && crSF2) {
-          cribSinglesPositions.push({ pos: "3rd/4th", name: `${crSF1.loser} / ${crSF2.loser}`, confirmed: false });
+        if (cr2v2) {
+          cribSinglesPositions.push({ pos: "3rd", name: cr2v2.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "4th", name: cr2v2.loser, confirmed: true });
+        }
+        if (cr3v3) {
+          cribSinglesPositions.push({ pos: "5th", name: cr3v3.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "6th", name: cr3v3.loser, confirmed: true });
+        }
+        if (cr4v4) {
+          cribSinglesPositions.push({ pos: "7th", name: cr4v4.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "8th", name: cr4v4.loser, confirmed: true });
+        }
+        if (cr5v5) {
+          cribSinglesPositions.push({ pos: "9th", name: cr5v5.winner, confirmed: true });
+          cribSinglesPositions.push({ pos: "10th", name: cr5v5.loser, confirmed: true });
+        }
+        if (crSGrpA[5]) {
+          cribSinglesPositions.push({ pos: "11th", name: crSGrpA[5].name, confirmed: [...crSGrpA, ...crSGrpB].some((r) => r.p > 0) });
         }
 
-        // 4. Cribbage Pairs
-        const crPFin1 = getWinnerLoser("cr-p-fin-1");
-        const crPFin2 = getWinnerLoser("cr-p-fin-2");
+        // 4. Cribbage Pairs (4 pairs)
+        const crPFin1 = getWinnerLoser("cr-p-fin-1v2");
+        const crPFin2 = getWinnerLoser("cr-p-fin-3v4");
         const crPGrp = standingsByGroup["cr_p"] || [];
         const cribPairsPositions = [];
         if (crPFin1) {
           cribPairsPositions.push({ pos: "1st", name: crPFin1.winner, confirmed: true });
           cribPairsPositions.push({ pos: "2nd", name: crPFin1.loser, confirmed: true });
         } else if (crPGrp[0] && crPGrp[0].p > 0) {
-          cribPairsPositions.push({ pos: "1st (Group Leader)", name: crPGrp[0].name, confirmed: false });
-          if (crPGrp[1]) cribPairsPositions.push({ pos: "2nd (Group Runner-Up)", name: crPGrp[1].name, confirmed: false });
+          cribPairsPositions.push({ pos: "1st (League)", name: crPGrp[0].name, confirmed: false });
+          if (crPGrp[1]) cribPairsPositions.push({ pos: "2nd (League)", name: crPGrp[1].name, confirmed: false });
         }
         if (crPFin2) {
           cribPairsPositions.push({ pos: "3rd", name: crPFin2.winner, confirmed: true });
@@ -757,9 +802,9 @@
         const summary = [
           {
             title: "1-Eyed Jack Singles",
-            winner: ejF1 ? ejF1.winner : "TBC",
-            runnerUp: ejF1 ? ejF1.loser : "TBC",
-            confirmed: !!ejF1,
+            winner: ej1v1 ? ej1v1.winner : "TBC",
+            runnerUp: ej1v1 ? ej1v1.loser : "TBC",
+            confirmed: !!ej1v1,
           },
           {
             title: "1-Eyed Jack Pairs",
@@ -769,9 +814,9 @@
           },
           {
             title: "Cribbage Singles",
-            winner: crF1 ? crF1.winner : "TBC",
-            runnerUp: crF1 ? crF1.loser : "TBC",
-            confirmed: !!crF1,
+            winner: cr1v1 ? cr1v1.winner : "TBC",
+            runnerUp: cr1v1 ? cr1v1.loser : "TBC",
+            confirmed: !!cr1v1,
           },
           {
             title: "Cribbage Pairs",
@@ -793,10 +838,11 @@
 
       const individualNames = useMemo(() => {
         const names = new Set();
-        Object.values(participants).forEach((val) => {
+        Object.entries(participants).forEach(([code, val]) => {
+          if (code === "R1") return;
           val.split("&").forEach((part) => {
             const cleaned = part.replace(/\(.*?\)/g, "").replace(/—.*$/, "").trim();
-            if (cleaned) names.add(cleaned);
+            if (cleaned && !cleaned.startsWith("Open")) names.add(cleaned);
           });
         });
         return Array.from(names).sort();
@@ -892,13 +938,13 @@
         db.ref("winter_league_2026/fridayDates").set(updated);
       };
 
-      // Shuffle 1EJ pairs P2-P6 while keeping P1 and R1 intact
+      // Shuffle 1EJ pairs P2-P7 while keeping P1 and R1 intact
       const randomize1EJPairs = () => {
         if (!isOrganiser) return;
         const pool = [
           "Sue Priestley", "Alan Mills", "Joy Goddard", "Colin Hobbs",
           "Anita Spencer", "Paul Almond", "Karl Fairclough", "Graham Andrews",
-          "Dave Callaway", "Jonathan"
+          "Dave Callaway", "Jonathan Stobbart", "Danny Moses", "Karen Panella"
         ].sort(() => Math.random() - 0.5);
 
         const next = { ...participants };
@@ -907,6 +953,7 @@
         next.P4 = `${pool[4]} & ${pool[5]}`;
         next.P5 = `${pool[6]} & ${pool[7]}`;
         next.P6 = `${pool[8]} & ${pool[9]}`;
+        next.P7 = `${pool[10]} & ${pool[11]}`;
         db.ref("winter_league_2026/participants").set(next);
       };
 
@@ -914,7 +961,7 @@
         if (!isOrganiser) return;
         const pool = [
           "Anita Spencer", "Colin Hobbs", "Karl Fairclough", "Dave Callaway",
-          "Jonathan", "Dave Priestley", "Sue Priestley", "Graham Hart"
+          "Jonathan Stobbart", "Dave Priestley", "Sue Priestley", "Graham Hart"
         ].sort(() => Math.random() - 0.5);
 
         const next = { ...participants };
@@ -1148,8 +1195,8 @@
                 </div>
 
                 <div className="bg-amber-50 border border-amber-200 text-amber-900 text-xs rounded-lg px-3.5 py-2 mb-4 flex flex-wrap items-center justify-between gap-2">
-                  <span>🎄 <strong>Holiday Closure:</strong> No league games on Fri 25 Dec 2026 or Fri 1 Jan 2027.</span>
-                  <span>Best of 3 Games per Match</span>
+                  <span>🎄 <strong>Holiday Closure:</strong> No league games on Fri 18 Dec, Fri 25 Dec 2026 or Fri 1 Jan 2027.</span>
+                  <span>Best of 3 Games per Match • Position Finals</span>
                 </div>
 
                 <div className="space-y-4">
@@ -1444,7 +1491,7 @@
                         onClick={randomize1EJPairs}
                         className="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg"
                       >
-                        🎲 Shuffle 1-Eyed Jack Pairs (P2–P6; keeps P1 & R1)
+                        🎲 Shuffle 1-Eyed Jack Pairs (P2–P7; keeps P1 & R1)
                       </button>
                       <button
                         onClick={randomizeCribPairs}
