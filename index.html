@@ -1145,7 +1145,7 @@
     function formatDateNice(isoStr) {
       if (!isoStr) return "TBC";
       const d = new Date(isoStr + "T12:00:00");
-      return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
     }
 
     function getTodayIso() {
@@ -1766,7 +1766,7 @@
                 <div>
                   <h1 className="text-lg sm:text-xl font-bold tracking-tight">🏆 SOBG Winter Games Leagues</h1>
                   <p className="text-xs text-emerald-200 flex items-center gap-2">
-                    <span>Southampton Old Bowling Green • Fridays • 2 Waves Per Night</span>
+                    <span>Southampton Old Bowling Green • Fridays</span>
                     <span className={`inline-block w-2 h-2 rounded-full ${dbConnected ? "bg-emerald-400" : "bg-amber-400"}`}></span>
                     <span>{dbConnected ? "Live Sync" : "Connecting..."}</span>
                   </p>
@@ -1793,24 +1793,26 @@
             </div>
 
             {/* Navigation Tabs */}
-            <div className="max-w-5xl mx-auto px-4 flex flex-wrap gap-1 border-t border-emerald-800">
-              {[
-                { id: "schedule", label: "📅 Friday Waves & Scores" },
-                { id: "standings", label: "📊 Standings" },
-                { id: "players", label: "👥 Players, Draw & Admin" },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition ${
-                    activeTab === tab.id
-                      ? "border-amber-400 text-white bg-emerald-800/60"
-                      : "border-transparent text-emerald-200 hover:text-white"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            <div className="max-w-5xl mx-auto px-3 sm:px-4 py-1.5 border-t border-emerald-800">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5">
+                {[
+                  { id: "schedule", label: "📅 Friday Waves & Scores", extraClass: "" },
+                  { id: "standings", label: "📊 Standings", extraClass: "" },
+                  { id: "players", label: "👥 Players, Draw & Admin", extraClass: "col-span-2 sm:col-span-1" },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center sm:justify-start gap-1.5 ${tab.extraClass} ${
+                      activeTab === tab.id
+                        ? "bg-amber-400 text-slate-950 shadow-xs"
+                        : "bg-emerald-800/70 text-emerald-100 hover:bg-emerald-800 hover:text-white"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </header>
 
@@ -1878,38 +1880,38 @@
 
                     return (
                       <section key={nightObj.night} className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div className="bg-slate-800 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <div className="bg-slate-800 text-white px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
                           <button
                             onClick={() => toggleNightCollapse(nightIdx)}
-                            className="flex items-center gap-2.5 text-left flex-1 min-w-0"
+                            className="flex items-center gap-1.5 sm:gap-2.5 text-left flex-1 min-w-0"
                           >
-                            <span className="text-amber-300 font-mono text-xs">{isOpen ? "▼" : "▶"}</span>
-                            <span className="font-bold text-sm sm:text-base">Night {nightObj.night}</span>
-                            <span className="text-slate-400">•</span>
-                            <span className="text-amber-300 font-semibold text-sm truncate">
+                            <span className="text-amber-300 font-mono text-xs shrink-0">{isOpen ? "▼" : "▶"}</span>
+                            <span className="font-bold text-xs sm:text-base shrink-0">Night {nightObj.night}</span>
+                            <span className="text-slate-400 text-xs shrink-0">•</span>
+                            <span className="text-amber-300 font-semibold text-xs sm:text-sm whitespace-nowrap">
                               {formatDateNice(fridayDates[nightIdx])}
                             </span>
-                            <span className="text-xs bg-slate-700 text-slate-200 px-2 py-0.5 rounded-full ml-1">
-                              {playedNightMatches}/{totalNightMatches} played
+                            <span className="text-[11px] sm:text-xs bg-slate-700 text-slate-200 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">
+                              {playedNightMatches}/{totalNightMatches}
                             </span>
                           </button>
 
                           {isOrganiser && (
-                            <div className="flex items-center gap-1.5 text-xs">
-                              <span className="text-slate-300 hidden sm:inline">Social/Bingo Shift:</span>
+                            <div className="flex items-center gap-1 text-[11px] sm:text-xs shrink-0">
+                              <span className="text-slate-300 hidden md:inline">Social/Bingo Shift:</span>
                               <button
-                                onClick={() => shiftDatesFromNight(nightIdx, 7)}
-                                className="bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-amber-200"
+                                onClick={(e) => { e.stopPropagation(); shiftDatesFromNight(nightIdx, 7); }}
+                                className="bg-slate-700 hover:bg-slate-600 px-1.5 sm:px-2 py-1 rounded text-amber-200 whitespace-nowrap"
                                 title="Push this night and all following nights back by 1 week"
                               >
-                                +1 Wk
+                                +1w
                               </button>
                               <button
-                                onClick={() => shiftDatesFromNight(nightIdx, -7)}
-                                className="bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-200"
+                                onClick={(e) => { e.stopPropagation(); shiftDatesFromNight(nightIdx, -7); }}
+                                className="bg-slate-700 hover:bg-slate-600 px-1.5 sm:px-2 py-1 rounded text-slate-200 whitespace-nowrap"
                                 title="Pull this night and following nights forward by 1 week"
                               >
-                                -1 Wk
+                                -1w
                               </button>
                             </div>
                           )}
